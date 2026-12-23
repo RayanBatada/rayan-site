@@ -193,9 +193,9 @@ main {
 }
 .title a { text-decoration: none; }
 .intro p, .lede {
-  max-width: 31rem;
-  color: var(--muted);
-  font: 400 1.18rem/1.5 var(--serif);
+  max-width: 38rem;
+  color: var(--ink);
+  font: 400 1.05rem/1.65 var(--sans);
 }
 .intro p + p { margin-top: 0.85rem; }
 .intro a, .segue a {
@@ -314,17 +314,18 @@ a.row:focus-visible .row-date { opacity: 1; }
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
   color: var(--ink);
-  font-size: 1.08rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 .segue a { color: var(--title); text-decoration-color: var(--muted); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
 .chips li {
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0.5rem;
   background: var(--hover);
-  font-size: 0.92rem;
+  color: var(--ink);
+  font: 500 0.85rem/1.5 var(--sans);
 }
 
 /* A page title with its action on the right (Resume and its download). */
@@ -335,7 +336,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 
 /* Bullets under an entry: a small muted dot, a hanging indent, room between points. */
 .bullets { margin: 0.5rem 0 0; padding: 0; list-style: none; }
-.bullets li { position: relative; padding-left: 1.05rem; color: var(--ink); font-size: 0.97rem; line-height: 1.55; }
+.bullets li { position: relative; padding-left: 1.05rem; color: var(--ink); font-size: 1rem; line-height: 1.6; }
 .bullets li + li { margin-top: 0.3rem; }
 .bullets li::before {
   content: "";
@@ -386,23 +387,22 @@ a.row:focus-visible .row-date { opacity: 1; }
 @media (hover: hover) { .detail-title a:hover { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 0.15em; } }
 .detail-meta { color: var(--muted); }
 .detail-lede { max-width: 38rem; margin-top: 1.5rem; font-size: 1.05rem; line-height: 1.7; }
-.detail .bullets li { font-size: 1rem; }
 .detail .bullets li + li { margin-top: 0.45rem; }
 .detail-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem; }
 .pill.go .ext { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Tools under a project, always visible. */
-.row-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+.row-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
 .tag {
-  padding: 0.08rem 0.5rem;
-  border-radius: 0.45rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0.5rem;
   background: var(--hover);
-  color: var(--muted);
-  font: 500 0.8rem/1.55 var(--sans);
+  color: var(--ink);
+  font: 500 0.85rem/1.5 var(--sans);
 }
 
 /* Home rows: one short line under the role instead of bullets. */
-.row-line { display: block; margin-top: 0.35rem; color: var(--ink); font-size: 0.98rem; line-height: 1.55; }
+.row-line { display: block; margin-top: 0.3rem; color: var(--ink); font-size: 1rem; line-height: 1.55; }
 
 /* Footer on every page: name on the left, links on the right. On Home the divider sits
    above the closing line instead, and the footer follows it without a second line. */
@@ -494,8 +494,8 @@ a.row:focus-visible .row-date { opacity: 1; }
 .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: clamp(1.5rem, 4vw, 3rem); }
 .title.big {
   margin-bottom: 0.4rem;
-  font-size: clamp(2.2rem, 1.6rem + 1.5vw, 2.85rem);
-  font-weight: 450;
+  font-size: 2.6rem;
+  font-weight: 500;
   line-height: 1.1;
 }
 .headline { color: var(--ink); font-size: 1.05rem; }
@@ -523,7 +523,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 }
 .avatar { height: auto; object-fit: cover; }
 .bio { max-width: 34rem; margin-top: 1.4rem; }
-.bio p { font-size: 1.02rem; line-height: 1.65; }
+.bio p { font-size: 1.05rem; line-height: 1.65; }
 
 /* Education and experience: the logo hangs in the margin left of the column, like a
    LinkedIn entry; on narrower screens it sits inline. */
@@ -542,7 +542,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 @media (min-width: 62rem) {
   .xp { display: block; }
   .xp .logo { position: absolute; top: 0.85rem; left: -4.35rem; width: 3.5rem; height: 3.5rem; border-radius: 0.85rem; }
-  .row.xp { min-height: 5.2rem; }
+  .row.xp { min-height: 4.6rem; }
   .row.xp::before { left: -5.2rem; right: 0.14rem; }
   /* Headings line up with the logos' left edge; the entries keep their column. */
   .section, .title:not(.big):not(.detail-title) { margin-left: -5.35rem; }
@@ -556,7 +556,7 @@ a.row:focus-visible .row-date { opacity: 1; }
   .filters, .filter-status { margin-left: -5.35rem; margin-right: -1rem; }
   /* The closing line starts on the same outer edge as the headings and the footer. */
   .segue { margin-left: -5.35rem; margin-right: -1rem; }
-  .hero { margin-left: -5.35rem; margin-right: 0.5rem; }
+  .hero { margin-left: -5.35rem; margin-right: calc(0.5rem - 3px); }
   .bio { max-width: 34rem; }
 }
 
@@ -675,3 +675,9 @@ a.row:focus-visible .row-date { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* One gap from a section heading to its content, whatever the content is: rows carry
+   0.85rem of padding inside their highlight, so other lists get the same room above. */
+.section + .plain, .section + .links, .section + p { margin-top: 1rem; }
+.section + .chips { margin-top: 1.3rem; }
+.section + .bullets { margin-top: 1.42rem; }
