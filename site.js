@@ -33,6 +33,7 @@
 
   var pages = ["home", "projects", "resume", "contact"];
   var links = document.querySelectorAll("nav a");
+  var other = document.querySelector("nav .switch");
   var first = true;
   function show() {
     var page = location.hash.slice(1);
@@ -41,6 +42,8 @@
       if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    // The switch to version 2 keeps the page you are on.
+    other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
     window.scrollTo(0, 0);
     if (first) { first = false; return; }
     document.getElementById(page + "-title").focus({ preventScroll: true });

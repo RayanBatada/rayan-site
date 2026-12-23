@@ -8,13 +8,14 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t})()</script>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="site.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <header class="top">
-  <p class="name">Rayan Batada</p>
+  <a class="name" href="#home">Rayan Batada</a>
   <nav aria-label="Site">
     <a href="#home">Home</a>
     <a href="#projects">Projects</a>
@@ -39,6 +40,9 @@
         </g>
       </svg>
     </button>
+    <a class="switch" href="v2.html" data-base="v2.html" aria-label="Switch to version 2 of the site" title="Version 2">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="11" height="11" rx="2.5"/><rect class="back" x="9.5" y="9.5" width="11" height="11" rx="2.5"/></svg>
+    </a>
   </nav>
 </header>
 

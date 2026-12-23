@@ -1,0 +1,94 @@
+// Version 2: theme switch, the current page in the rail, tabs, copy email, and the switch
+// to version 1 that keeps the page you are on.
+(function () {
+  var root = document.documentElement;
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+  var theme = document.getElementById("theme");
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+
+  function themeLabel() {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    theme.setAttribute("aria-label", "Switch to " + next + " theme");
+    theme.dataset.label = next === "dark" ? "Dark mode" : "Light mode";
+  }
+  theme.addEventListener("click", function () {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.classList.add("switching");
+    root.dataset.theme = next;
+    saved = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    themeLabel();
+    setTimeout(function () { root.classList.remove("switching"); }, 400);
+  });
+  system.addEventListener("change", function () {
+    if (saved !== "light" && saved !== "dark") {
+      root.dataset.theme = system.matches ? "dark" : "light";
+      themeLabel();
+    }
+  });
+  themeLabel();
+
+  // Pages
+  var pages = ["home", "projects", "resume", "contact"];
+  var links = document.querySelectorAll(".rail a[href^='#']");
+  var other = document.querySelector(".rail .switch");
+  var first = true;
+  function show() {
+    var page = location.hash.slice(1);
+    if (pages.indexOf(page) < 0) page = "home";
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
+    window.scrollTo(0, 0);
+    if (first) { first = false; return; }
+    document.getElementById(page + "-title").focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+  // Tabs: click, or arrow keys once a tab has focus.
+  var tabs = [].slice.call(document.querySelectorAll("[role='tab']"));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+      e.preventDefault();
+    });
+  });
+
+  // Copy email
+  var status = document.getElementById("copy-status");
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.dataset.copy;
+      var done = function () {
+        btn.textContent = "Copied";
+        btn.classList.add("done");
+        status.textContent = text + " copied to your clipboard.";
+        setTimeout(function () {
+          btn.textContent = "Copy";
+          btn.classList.remove("done");
+          status.textContent = "";
+        }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {
+        status.textContent = "Copy didn’t work here. The address is " + text + ".";
+      });
+    });
+  });
+})();

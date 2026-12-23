@@ -1,0 +1,347 @@
+/* Version 2: an icon rail, rows that light up, tabs. Serif for titles only
+   (Newsreader), a soft sans for everything read (Figtree); four sizes. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-opsz.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f6f2ec;
+  --title: #2d2a27;
+  --ink: #45403b;
+  --muted: #7a726b;
+  --soft: #a0978e;
+  --hover: #ede7df;
+  --tile: #fffdfa;
+  --line: #d8cfc5;
+  --accent: #2f5597;
+  --shadow: 0 1px 2px rgb(70 50 30 / 0.07), 0 3px 10px rgb(70 50 30 / 0.06);
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b1917;
+  --title: #f0eae3;
+  --ink: #d6cfc7;
+  --muted: #a1988f;
+  --soft: #7f776f;
+  --hover: #272421;
+  --tile: #2c2825;
+  --line: #3d3833;
+  --accent: #9fb9ec;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 10px rgb(0 0 0 / 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #1b1917; --title: #f0eae3; --ink: #d6cfc7; --muted: #a1988f; --soft: #7f776f;
+    --hover: #272421; --tile: #2c2825; --line: #3d3833; --accent: #9fb9ec;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(16px, 0.9rem + 0.25vw, 17.5px)/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.switching, html.switching body { transition: background-color 0.35s ease, color 0.35s ease; }
+body { margin: 0; }
+p, h1, h2, h3, ul { margin: 0; }
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* The rail: one icon per page, the theme switch, and the switch to version 1. */
+.rail {
+  position: fixed;
+  z-index: 10;
+  left: clamp(0.75rem, 3.3vw, 3rem);
+  top: clamp(2.5rem, 11vh, 9.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rail a, .rail button {
+  --cut: var(--paper);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.rail svg { width: 1.5rem; height: 1.5rem; overflow: visible; }
+.rail svg path, .rail svg rect { fill: currentColor; }
+.rail svg .line { fill: none; stroke: var(--cut); stroke-width: 1.6; stroke-linecap: round; transition: stroke 0.2s; }
+.rail .switch .back { opacity: 0.45; }
+.rail a[aria-current="page"] {
+  --cut: var(--tile);
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  color: var(--accent);
+}
+.rail-gap { height: 0.6rem; }
+/* Labels slide out beside the icons on hover or keyboard focus. */
+.rail [data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 0.6rem);
+  top: 50%;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--title);
+  color: var(--paper);
+  font: 500 0.8rem/1.2 var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-0.3rem, -50%);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.rail [data-label]:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (hover: hover) {
+  .rail a:hover, .rail button:hover { color: var(--ink); }
+  .rail a[aria-current="page"]:hover { color: var(--accent); }
+  .rail [data-label]:hover::after { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* The theme switch: a sun whose rays fold away as a shadow slides over it into a moon. */
+.theme .core { fill: currentColor; }
+.theme .rays line { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.theme .core, .theme .cut, .theme .rays, .theme .rays line {
+  transform-origin: 12px 12px;
+  transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.35s ease;
+}
+.theme .core { transform: scale(0.55); }
+.theme .cut { transform: translate(9px, -9px); }
+[data-theme="dark"] .theme .core { transform: translate(0.6px, -0.6px) scale(0.92); }
+[data-theme="dark"] .theme .cut { transform: translate(0.6px, -0.6px); }
+[data-theme="dark"] .theme .rays { transform: rotate(-60deg); opacity: 0; }
+[data-theme="dark"] .theme .rays line { transform: scale(0.4); }
+
+/* The column. It starts about a third of the way in and leaves room on the right for
+   the previews. */
+main {
+  max-width: 37rem;
+  margin-left: max(5.5rem, 30vw);
+  padding: clamp(2.5rem, 11vh, 9.5rem) 1.5rem 9rem 0;
+}
+.view { display: none; scroll-margin-top: 100vh; animation: arrive 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+#home, .view:target { display: block; }
+.view:target ~ #home { display: none; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+
+/* Type: titles in the serif, all reading in the sans. */
+.title {
+  margin-bottom: 1.1rem;
+  color: var(--title);
+  font: 500 1.85rem/1.25 var(--serif);
+  letter-spacing: -0.01em;
+}
+.title a { text-decoration: none; }
+.intro p, .lede {
+  max-width: 31rem;
+  color: var(--muted);
+  font: 400 1.18rem/1.5 var(--serif);
+}
+.intro p + p { margin-top: 0.85rem; }
+.intro a, .segue a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.lede { margin-bottom: 2.25rem; }
+.section {
+  margin: clamp(3.25rem, 8vh, 5rem) 0 1rem;
+  color: var(--title);
+  font: 600 1.05rem/1.4 var(--sans);
+}
+
+/* Tabs on the home page. */
+.tabs { display: flex; gap: 1.4rem; margin: clamp(3rem, 8vh, 5rem) 0 1.1rem; }
+.tabs button {
+  position: relative;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: 500 1.05rem/1.4 var(--sans);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -0.15rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tabs button[aria-selected="true"] { color: var(--ink); }
+.tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+@media (hover: hover) { .tabs button:hover { color: var(--ink); } }
+
+/* Rows: the title, a line under it, the date fading in on hover, a preview to the right. */
+.rows { display: flex; flex-direction: column; gap: 0.2rem; margin: 0 -1rem; }
+.rows[hidden] { display: none; }
+.row {
+  position: relative;
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+.row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.row-title {
+  color: var(--title);
+  font: 500 1.28rem/1.35 var(--serif);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+.row-date {
+  flex: none;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.row-date.on { opacity: 1; }
+.row-sub { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.row-body { display: block; margin-top: 0.45rem; color: var(--ink); font-size: 0.97rem; line-height: 1.6; }
+.peek {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 1.25rem);
+  width: 11.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-0.4rem);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.peek-k { display: block; margin-bottom: 0.3rem; color: var(--soft); font-size: 0.8rem; }
+.peek-host { display: block; margin-top: 0.6rem; color: var(--soft); font-size: 0.8rem; }
+a.row:focus-visible { outline-offset: 0; }
+a.row:focus-visible .row-date { opacity: 1; }
+@media (hover: hover) {
+  a.row:hover { background: var(--hover); }
+  a.row:hover .row-date { opacity: 1; }
+  a.row:hover .peek { opacity: 1; transform: none; }
+}
+@media (hover: none) { .row-date { opacity: 1; } }
+@media (max-width: 80rem), (hover: none) { .peek { display: none; } }
+
+.segue { margin-top: 1.75rem; color: var(--muted); }
+
+.courses { columns: 2; column-gap: 2rem; padding: 0; list-style: none; }
+.courses li { break-inside: avoid; margin-bottom: 0.4rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
+.chips li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--hover);
+  font-size: 0.92rem;
+}
+
+/* Resume */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.85rem;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+.pill svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .pill:hover { background: var(--hover); } }
+.plain { padding: 0; list-style: none; }
+.plain li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.4rem 0; }
+.plain .row-date { opacity: 1; }
+
+/* Contact */
+.copy {
+  flex: none;
+  padding: 0.25rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: 500 0.85rem/1.4 var(--sans);
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.copy.done { color: var(--accent); }
+@media (hover: hover) { .copy:hover { background: var(--hover); } }
+.row-title[href] {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.status:empty { display: none; }
+.status { margin-top: 1rem; color: var(--muted); font-size: 0.92rem; }
+
+/* Phones: the rail becomes a bar at the bottom of the screen. */
+@media (max-width: 46rem) {
+  .rail {
+    top: auto;
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    left: 50%;
+    flex-direction: row;
+    padding: 0.3rem;
+    border-radius: 1.15rem;
+    background: var(--tile);
+    box-shadow: var(--shadow);
+    transform: translateX(-50%);
+  }
+  .rail a, .rail button { --cut: var(--tile); }
+  .rail a[aria-current="page"] { --cut: var(--hover); background: var(--hover); box-shadow: none; }
+  .rail-gap { width: 0.35rem; height: auto; }
+  .rail [data-label]::after { display: none; }
+  main { margin: 0; max-width: none; padding: 3rem 1.35rem 8rem; }
+  .courses { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
