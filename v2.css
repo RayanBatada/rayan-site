@@ -153,17 +153,20 @@ main {
 @media (min-width: 62rem) {
   main { position: relative; left: 2.3rem; }
 }
-.view { display: none; scroll-margin-top: 100vh; animation: arrive 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.view { display: none; scroll-margin-top: 100vh; }
+/* The page eases in only when you move between pages, never on a load or reload. */
+.moved .view { animation: arrive 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 #home, .view:target { display: block; }
 .view:target ~ #home { display: none; }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
 
 /* Type: titles in the serif, all reading in the sans. */
+/* Four levels: page title 2.6, section heading 1.6, entry 1.28, details 1 and under. */
 .title {
   margin-bottom: 1.1rem;
   color: var(--title);
-  font: 500 1.85rem/1.25 var(--serif);
-  letter-spacing: -0.01em;
+  font: 500 2.6rem/1.15 var(--serif);
+  letter-spacing: -0.015em;
 }
 .title a { text-decoration: none; }
 .intro p, .lede {
@@ -181,7 +184,7 @@ main {
 .lede { margin-bottom: 2.25rem; }
 /* Section headings outrank entry titles (1.28rem) and sit under page titles (1.85rem). */
 .section {
-  margin: 3.5rem 0 0.85rem;
+  margin: 2.1rem 0 0.5rem;
   color: var(--title);
   font: 500 1.6rem/1.25 var(--serif);
   letter-spacing: -0.01em;
@@ -294,6 +297,12 @@ a.row:focus-visible .row-date { opacity: 1; }
   font-size: 0.92rem;
 }
 
+/* A page title with its action on the right (Resume and its download). */
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
+.page-head .title { margin-bottom: 0; }
+.page-head .pill { margin-top: 0; }
+.page-head + .section { margin-top: 2.6rem; }
+
 /* Resume */
 .pill {
   display: inline-flex;
@@ -392,6 +401,8 @@ a.row:focus-visible .row-date { opacity: 1; }
   .row.xp { min-height: 4.4rem; }
   /* Headings line up with the logos' left edge; the entries keep their column. */
   .section, .title:not(.big) { margin-left: -4.6rem; }
+  /* The right edge matches the row highlight's outer edge, as the left matches the logos. */
+  .page-head { margin-right: -1rem; }
 }
 
 .logo.glyph { display: grid; place-items: center; color: #3d3935; }

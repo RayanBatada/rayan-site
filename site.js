@@ -48,7 +48,10 @@
     if (first) { first = false; return; }
     document.getElementById(page + "-title").focus({ preventScroll: true });
   }
-  window.addEventListener("hashchange", show);
+  // The site puts you at the top itself; the browser restoring an old scroll position
+  // after a reload made the page jump.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", function () { root.classList.add("moved"); show(); });
   show();
   // Award notes: hover or focus shows them; a tap toggles them on touch screens.
   document.querySelectorAll(".info-btn").forEach(function (btn) {

@@ -46,7 +46,10 @@
     if (first) { first = false; return; }
     document.getElementById(page + "-title").focus({ preventScroll: true });
   }
-  window.addEventListener("hashchange", show);
+  // The site puts you at the top itself; the browser restoring an old scroll position
+  // after a reload made the page jump.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", function () { root.classList.add("moved"); show(); });
   show();
 
   // Tabs: click, or arrow keys once a tab has focus.
