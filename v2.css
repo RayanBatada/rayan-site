@@ -407,7 +407,7 @@ a.row:focus-visible .row-date { opacity: 1; }
   background: none;
   color: var(--muted);
   font: italic 500 0.7rem/1 var(--serif);
-  cursor: help;
+  cursor: default;
   transition: color 0.15s, border-color 0.15s;
 }
 .tip {

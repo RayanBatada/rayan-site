@@ -195,7 +195,7 @@ nav a[aria-current="page"] { color: var(--ink); }
   background: none;
   color: var(--quiet);
   font: italic 500 0.7rem/1 var(--serif);
-  cursor: help;
+  cursor: default;
   transition: color 0.15s, border-color 0.15s;
 }
 .tip {
