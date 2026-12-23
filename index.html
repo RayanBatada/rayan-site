@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t})()</script>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=14">
 <script src="site.js?v=6" defer></script>
 </head>
 <body>
@@ -123,12 +123,12 @@
       <div class="entry">
         <div class="line"><h3><a href="https://www.onestream.com/" target="_blank" rel="noopener">OneStream Software</a></h3><span class="when">Jun – Aug 2026</span></div>
         <p class="sub">Associate SDET Intern · Remote</p>
-        <p>Built a golden-database pipeline in Azure DevOps (BACPAC, Azure CLI, T-SQL) that gives automated tests stable data across 14 QA environments, and ran C#/.NET Playwright regression suites for a platform used by Costco, Comcast and Cox</p>
+        <ul class="bullets"><li>Built a golden-database reset pipeline with BACPAC, Azure DevOps, Azure CLI and T-SQL that gives automated tests stable data across 14 QA environments</li><li>Ran C#/.NET Playwright regression suites for a platform used by Costco, Comcast and Cox</li><li>Wrote Playwright tests with GitHub Copilot and Claude Code, reviewing, running and fixing all generated code</li></ul>
       </div>
       <div class="entry">
         <div class="line"><h3><a href="https://atlantajewelers.com/" target="_blank" rel="noopener">Atlanta Jewelers</a></h3><span class="when">May – Dec 2025</span></div>
         <p class="sub">Data Management Intern · Buford, GA</p>
-        <p>Built a Python pipeline that keeps inventory in sync across 300,000+ products on Shopify and Amazon, cutting manual reconciliation by 15+ hours a week and stock-outs by 30%</p>
+        <ul class="bullets"><li>Built a Python pipeline (CSV, ftplib, crontab, smtplib) on REST and GraphQL APIs that keeps inventory in sync across 300,000+ products on Shopify and Amazon</li><li>Cut manual inventory updates by 15+ hours a week and stock-outs by 30%</li></ul>
       </div>
     </div>
   </div>
@@ -139,17 +139,17 @@
       <div class="entry">
         <div class="line"><h3><a href="https://smallsat.uga.edu/" target="_blank" rel="noopener">UGA Small Satellite Research Laboratory</a></h3><span class="when">Feb – Jul 2026</span></div>
         <p class="sub">MOCI Flight Software Officer · Athens, GA</p>
-        <p>Wrote C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat, finished its data-processing pipeline to the Jetson TX2i payload, unit-tested 73 components and fixed scheduler, radio and Yocto build bugs, including one blocking downlink</p>
+        <ul class="bullets"><li>Wrote and debugged C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat</li><li>Finished the data-processing pipeline from the onboard computer to the Jetson TX2i payload and the S-band radio</li><li>Unit-tested 73 components and fixed scheduler, radio and Yocto build bugs, including one blocking downlink</li></ul>
       </div>
       <div class="entry">
         <div class="line"><h3><a href="https://smallsat.uga.edu/" target="_blank" rel="noopener">UGA Small Satellite Research Laboratory</a></h3><span class="when">Feb – Jul 2026</span></div>
         <p class="sub">HASP-2026 Camera Subsystem Developer · Athens, GA</p>
-        <p>Multithreaded C++17 camera subsystem for a high-altitude balloon payload, with 23 passing unit tests</p>
+        <ul class="bullets"><li>Built a multithreaded C++17 camera subsystem for a high-altitude balloon payload</li><li>Writes full-resolution images to SD and sends thumbnails through a thread-safe 4800-baud downlink queue, with 23 passing unit tests</li></ul>
       </div>
       <div class="entry">
         <div class="line"><h3>UGA Edge/Cloud Research Laboratory</h3><span class="when">Feb – Sep 2025</span></div>
         <p class="sub">Undergraduate Research Intern · Athens, GA</p>
-        <p>Benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano across CNNs, diffusion models and recommenders</p>
+        <ul class="bullets"><li>Benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano</li><li>Compared CNNs, diffusion models and recommenders on latency, throughput and hardware use with jtop profiling</li></ul>
       </div>
     </div>
   </div>
@@ -160,12 +160,12 @@
       <div class="entry">
         <div class="line"><h3><a href="https://ieeesoutheastcon.org/" target="_blank" rel="noopener">IEEE SoutheastCon Robotics Team</a></h3><span class="when">2025 – 2026</span></div>
         <p class="sub">Software Officer · Athens, GA</p>
-        <p>Odometry and sensor fusion in Python and C++ for an autonomous ground robot and drone on Raspberry Pi and Jetson Orin Nano, placing 7th of 38 teams</p>
+        <ul class="bullets"><li>Built Python and C++ odometry and sensor fusion for an autonomous ground robot and drone on Raspberry Pi and Jetson Orin Nano</li><li>Programmed servo control and hardware interfacing, placing 7th of 38 teams at SoutheastCon 2026</li></ul>
       </div>
       <div class="entry">
         <div class="line"><h3><a href="https://devdogs.uga.edu/" target="_blank" rel="noopener">DevDogs@UGA</a></h3><span class="when">2025 – 2026</span></div>
         <p class="sub">Focus Lead · Athens, GA</p>
-        <p>Led an agile team building a full-stack forum for UGA CS students, and ran its code reviews</p>
+        <ul class="bullets"><li>Led an agile team building a full-stack resource forum for UGA CS students (TypeScript, React, Next.js, Drizzle, MySQL)</li><li>Designed the schemas, built authentication and a vote-weighted recommendation engine, and ran code reviews</li></ul>
       </div>
     </div>
   </div>
@@ -214,7 +214,7 @@
   </div>
   <div class="block">
     <h2 class="label">Coursework</h2>
-    <p>Introduction to Artificial Intelligence, Computer Organization and Programming, Objects and Design, Data Structures and Algorithms, Object-Oriented Programming, Discrete Mathematics, Linear Algebra</p>
+    <ul class="courses bullets"><li>Introduction to Artificial Intelligence</li><li>Computer Organization and Programming</li><li>Objects and Design</li><li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Discrete Mathematics</li><li>Linear Algebra</li></ul>
   </div>
   <div class="block">
     <h2 class="label">Tools</h2>
