@@ -438,6 +438,9 @@ a.row:focus-visible .row-date { opacity: 1; }
 .group[hidden] { display: none; }
 .group-note { margin: -0.25rem 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
 
+/* A second line with something on the right too (the degree and the GPA). */
+.row-split { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+
 /* Resume */
 .pill {
   display: inline-flex;

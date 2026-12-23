@@ -283,6 +283,8 @@ nav a[aria-current="page"] { color: var(--ink); }
   shape-margin: 1rem;
 }
 
+.entry .sub.line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; max-width: none; }
+
 @media (max-width: 46rem) {
   body { padding-top: 2rem; }
   .top { flex-wrap: wrap; margin-bottom: 3.5rem; }
