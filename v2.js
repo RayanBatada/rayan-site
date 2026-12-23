@@ -52,7 +52,12 @@
   window.addEventListener("pagehide", keep);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") keep(); });
   var first = true;
-  var visited = 0;
+  // How many steps into the site this history entry is. It lives in the entry itself, so
+  // the browser's own back and forward buttons keep it right; 0 means you arrived here
+  // from outside, so Back goes to the parent page instead of leaving the site.
+  var depth = history.state && typeof history.state.depth === "number" ? history.state.depth : 0;
+  if (!history.state) history.replaceState({ depth: 0 }, "");
+  var moved = false;
   function show() {
     var page = location.hash.slice(1);
     var el = page && document.getElementById(page);
@@ -77,19 +82,24 @@
   // The site puts you at the top itself; the browser restoring an old scroll position
   // after a reload made the page jump.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.addEventListener("hashchange", function () { root.classList.add("moved"); visited++; show(); });
+  window.addEventListener("hashchange", function () {
+    if (history.state && typeof history.state.depth === "number") depth = history.state.depth;
+    else { depth += 1; history.replaceState({ depth: depth }, ""); }
+    moved = true;
+    root.classList.add("moved");
+    show();
+  });
   // Back on a detail page returns to wherever you came from inside the site; opened
   // straight from a link, it goes to the parent page.
   document.querySelectorAll("[data-back]").forEach(function (a) {
     a.addEventListener("click", function (e) {
-      if (visited > 0) { e.preventDefault(); history.back(); }
+      if (depth > 0) { e.preventDefault(); history.back(); }
     });
   });
   show();
   // Fonts or images finishing late can shift the page; put the reader back unless they
   // have already moved.
   if (restoreY !== null) {
-    var moved = false;
     ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
       window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
     });
@@ -123,22 +133,31 @@
   // Copy email
   var status = document.getElementById("copy-status");
   document.querySelectorAll(".copy").forEach(function (btn) {
+    var label = btn.getAttribute("aria-label");
+    var timer = null;
     btn.addEventListener("click", function () {
       var text = btn.dataset.copy;
       var done = function () {
-        var label = btn.getAttribute("aria-label");
         btn.classList.add("done");
         btn.setAttribute("aria-label", "Copied");
         status.textContent = text + " copied to your clipboard.";
-        setTimeout(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
           btn.classList.remove("done");
           btn.setAttribute("aria-label", label);
           status.textContent = "";
         }, 1800);
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {
-        status.textContent = "Copy didn’t work here. The address is " + text + ".";
-      });
+      var failed = function () { status.textContent = "Copy didn’t work here. The address is " + text + "."; };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, failed); return; }
+      // Older browsers: copy through a hidden text box.
+      var area = document.createElement("textarea");
+      area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(area);
+      ok ? done() : failed();
     });
   });
   // Award notes: hover or focus shows them; a tap toggles them on touch screens.
@@ -152,6 +171,17 @@
   });
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".info")) document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
+  });
+  // Escape closes any note that is showing; it stays closed until the pointer or focus
+  // leaves that award and comes back.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".info").forEach(function (o) { o.classList.remove("open"); o.classList.add("hush"); });
+  });
+  document.querySelectorAll(".info").forEach(function (o) {
+    var wake = function () { o.classList.remove("hush"); };
+    o.addEventListener("mouseleave", wake);
+    o.addEventListener("focusout", wake);
   });
   // Project filter: one pill per tool, built from the projects themselves. One tool is
   // picked at a time; with none picked ("all"), every project shows.

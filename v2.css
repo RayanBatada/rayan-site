@@ -704,3 +704,6 @@ a.row:focus-visible .row-date { opacity: 1; }
 @media (max-width: 46rem) {
   .site-foot { margin-left: 1.35rem; margin-right: 1.35rem; padding-bottom: 7rem; }
 }
+
+/* Escape hides an award note until the pointer or focus leaves it. */
+.info.hush .tip { opacity: 0 !important; transform: translate(-50%, 0.25rem) !important; }
