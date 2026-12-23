@@ -681,3 +681,25 @@ a.row:focus-visible .row-date { opacity: 1; }
 .section + .plain, .section + .links, .section + p { margin-top: 1rem; }
 .section + .chips { margin-top: 1.3rem; }
 .section + .bullets { margin-top: 1.42rem; }
+
+/* Contact: the line about email sits on the title's line, at the right edge like Resume's
+   download button; the links start on the same outer edge as the title, below it. */
+.contact-head { align-items: baseline; }
+.contact-head .lede, #contact .contact-head .lede { margin: 0; }
+.page-head + .links { margin-top: 1.6rem; }
+@media (min-width: 62rem) {
+  #contact .links { margin-left: -5.35rem; }
+}
+
+/* The footer follows the column's edges at every width: between tablet and wide screens the
+   column is offset for the rail, and on phones it has 1.35rem of room on each side. */
+@media (max-width: 62rem) {
+  .site-foot {
+    max-width: none;
+    margin-left: max(5.5rem, calc((100% - 46rem) / 2 + 5.5rem));
+    margin-right: max(1.5rem, calc((100% - 46rem) / 2 + 1.5rem));
+  }
+}
+@media (max-width: 46rem) {
+  .site-foot { margin-left: 1.35rem; margin-right: 1.35rem; padding-bottom: 7rem; }
+}

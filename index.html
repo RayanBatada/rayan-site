@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t;var p=location.hash.slice(1);if(/^[a-z0-9-]+$/.test(p)&&p!=="home"){var s=document.createElement("style");s.id="boot-page";s.textContent=":root #"+p+".view{display:block}:root #home{display:none}";document.head.appendChild(s)}})()</script>
-<link rel="stylesheet" href="v2.css?v=71">
+<link rel="stylesheet" href="v2.css?v=73">
 <script src="v2.js?v=15" defer></script>
 </head>
 <body>
@@ -215,8 +215,10 @@
 
 <!-- Contact -->
 <section class="view" id="contact" aria-labelledby="contact-title">
-  <h1 class="title" id="contact-title" tabindex="-1">Contact</h1>
-  <p class="lede">Emailing is the best way to reach me!</p>
+  <div class="page-head contact-head">
+    <h1 class="title" id="contact-title" tabindex="-1">Contact</h1>
+    <p class="lede">Emailing is the best way to reach me!</p>
+  </div>
   <ul class="links">
     <li>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/><path class="line" d="m4.5 7 7.5 6 7.5-6"/></svg>
