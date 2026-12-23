@@ -372,6 +372,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 @media (min-width: 62rem) {
   .xp { display: block; }
   .xp .logo { position: absolute; top: 0.8rem; left: -2.85rem; }
+  .row.xp { min-height: 4.4rem; }
 }
 
 .logo.glyph { display: grid; place-items: center; color: #3d3935; }
@@ -382,6 +383,49 @@ a.row:focus-visible .row-date { opacity: 1; }
 
 /* A round mission patch sits in its tile with only a hair of room. */
 .logo.patch { padding: 0.12rem; }
+
+/* Awards: an i in a circle; hover, focus or tap shows a short note above it. */
+.award { display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.info { position: relative; display: inline-flex; align-self: center; }
+.info-btn {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: italic 500 0.7rem/1 var(--serif);
+  cursor: help;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: 400 0.85rem/1.45 var(--sans);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.info:focus-within .tip, .info.open .tip { opacity: 1; transform: translate(-50%, 0); }
+.info:focus-within .info-btn, .info.open .info-btn { color: var(--title); border-color: var(--title); }
+@media (hover: hover) {
+  .info:hover .tip { opacity: 1; transform: translate(-50%, 0); }
+  .info:hover .info-btn { color: var(--title); border-color: var(--title); }
+}
 
 /* Contact */
 .links { display: flex; flex-direction: column; gap: 0.15rem; padding: 0; list-style: none; }

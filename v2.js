@@ -91,4 +91,16 @@
       });
     });
   });
+  // Award notes: hover or focus shows them; a tap toggles them on touch screens.
+  document.querySelectorAll(".info-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.parentNode;
+      var open = !box.classList.contains("open");
+      document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
+      if (open) box.classList.add("open");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".info")) document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
+  });
 })();

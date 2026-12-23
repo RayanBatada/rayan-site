@@ -164,7 +164,8 @@ nav a[aria-current="page"] { color: var(--ink); }
 .rows li + li { margin-top: 0.5rem; }
 
 /* Home: the name and photo, a one-line headline, email, then a short bio. */
-.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; max-width: 42rem; }
+.intro-block { margin-bottom: 4.5rem; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .big { margin-bottom: 0.35rem; font: 450 clamp(2.1rem, 1.6rem + 1.4vw, 2.7rem)/1.1 var(--serif); letter-spacing: -0.01em; }
 .headline { font-size: 1.05rem; }
 .email { margin-top: 0.2rem; font-size: 0.95rem; }
@@ -178,7 +179,50 @@ nav a[aria-current="page"] { color: var(--ink); }
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--line);
 }
-.bio { margin-top: 1.75rem; }
+.bio { max-width: 44rem; margin-top: 1.75rem; }
+
+/* Awards: an i in a circle; hover, focus or tap shows a short note above it. */
+.award { display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.info { position: relative; display: inline-flex; align-self: center; }
+.info-btn {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--quiet);
+  font: italic 500 0.7rem/1 var(--serif);
+  cursor: help;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--paper);
+  font: 400 0.85rem/1.45 var(--sans);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.info:focus-within .tip, .info.open .tip { opacity: 1; transform: translate(-50%, 0); }
+.info:focus-within .info-btn, .info.open .info-btn { color: var(--ink); border-color: var(--ink); }
+@media (hover: hover) {
+  .info:hover .tip { opacity: 1; transform: translate(-50%, 0); }
+  .info:hover .info-btn { color: var(--ink); border-color: var(--ink); }
+}
 
 @media (max-width: 46rem) {
   body { padding-top: 2rem; }
