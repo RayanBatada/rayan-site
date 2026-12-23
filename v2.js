@@ -41,6 +41,7 @@
     var el = page && document.getElementById(page);
     if (!el || !el.classList.contains("view")) { page = "home"; el = document.getElementById("home"); }
     var parent = el.dataset.parent || page;
+    root.dataset.page = page;
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + parent) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");

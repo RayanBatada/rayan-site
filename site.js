@@ -38,6 +38,7 @@
   function show() {
     var page = location.hash.slice(1);
     if (pages.indexOf(page) < 0) page = "home";
+    root.dataset.page = page;
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
