@@ -10,23 +10,25 @@
 <link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t})()</script>
-<link rel="stylesheet" href="v2.css?v=40">
-<script src="v2.js?v=7" defer></script>
+<link rel="stylesheet" href="v2.css?v=50">
+<script src="v2.js?v=10" defer></script>
 </head>
 <body>
 <nav class="rail" aria-label="Site">
-  <a href="#home" data-label="Home" aria-label="Home">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
-  </a>
-  <a href="#projects" data-label="Projects" aria-label="Projects">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l1.8 2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
-  </a>
-  <a href="#resume" data-label="Resume" aria-label="Resume">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h7.8L19 7.7V19.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path class="line" d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3.5"/></svg>
-  </a>
-  <a href="#contact" data-label="Contact" aria-label="Contact">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/><path class="line" d="m4.5 7 7.5 6 7.5-6"/></svg>
-  </a>
+  <div class="rail-group">
+    <a href="#home" data-label="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+    </a>
+    <a href="#projects" data-label="Projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l1.8 2H19a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
+    </a>
+    <a href="#resume" data-label="Resume" aria-label="Resume">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h7.8L19 7.7V19.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path class="line" d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3.5"/></svg>
+    </a>
+    <a href="#contact" data-label="Contact" aria-label="Contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h14A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/><path class="line" d="m4.5 7 7.5 6 7.5-6"/></svg>
+    </a>
+  </div>
   <span class="rail-gap" aria-hidden="true"></span>
   <button class="theme" type="button" id="theme" data-label="Dark mode" aria-label="Switch to dark theme">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -52,35 +54,30 @@
   <div class="filters" role="group" aria-label="Filter projects by tool" hidden></div>
   <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
   <div class="rows">
-    <a class="row xp" data-tools="Python|XGBoost|pandas|DuckDB|Alpaca API" href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">
+    <a class="row xp" data-tools="Python|XGBoost|pandas|DuckDB|Alpaca API" href="#trading-system">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12.5l3.5 3L20 8"/><path d="M15.5 8H20v4.5"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">Autonomous equity trading system</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Ranks 270 stocks with an XGBoost model on 21 features and trades the top picks through the Alpaca API on its own, validated walk-forward and up 23% on a $100K paper account</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>Python<br>XGBoost<br>DuckDB<br>pandas<span class="peek-host">github.com</span></span>
+      <span class="row-sub">Ranks 270 stocks with an XGBoost model on 21 features and trades the top picks through the Alpaca API on its own, validated walk-forward and up 23% on a $100K paper account</span><span class="row-tools"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">pandas</span><span class="tag">DuckDB</span><span class="tag">Alpaca API</span></span></div>
     </a>
-    <a class="row xp" data-tools="C++|Multithreading|Embedded Linux" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" data-tools="C++|Multithreading|Embedded Linux" href="#hasp">
       <img class="logo fill" src="img/logos/ugassrl.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">HASP-2026 camera subsystem</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Multithreaded camera software for a high-altitude balloon payload that saves full-resolution images to SD and streams thumbnails over a 4800-baud downlink, with 23 unit tests</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>C++17<br>Multithreading<br>Embedded Linux<span class="peek-host">smallsat.uga.edu</span></span>
+      <span class="row-sub">Multithreaded camera software for a high-altitude balloon payload that saves full-resolution images to SD and streams thumbnails over a 4800-baud downlink, with 23 unit tests</span><span class="row-tools"><span class="tag">C++</span><span class="tag">Multithreading</span><span class="tag">Embedded Linux</span></span></div>
     </a>
-    <a class="row xp" data-tools="TypeScript|React|Next.js|Drizzle|MySQL" href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">
+    <a class="row xp" data-tools="TypeScript|React|Next.js|Drizzle|MySQL" href="#community-resource-forum">
       <img class="logo fill" src="img/logos/devdogs.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">Community Resource Forum</span><span class="row-date">2026</span></span>
-      <span class="row-sub">A resource forum for UGA CS students built by a DevDogs team I led, with schemas, authentication, a REST API and a vote-weighted recommendation engine</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>TypeScript<br>React, Next.js<br>Drizzle, MySQL<span class="peek-host">github.com</span></span>
+      <span class="row-sub">A resource forum for UGA CS students built by a DevDogs team I led, with schemas, authentication, a REST API and a vote-weighted recommendation engine</span><span class="row-tools"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Drizzle</span><span class="tag">MySQL</span></span></div>
     </a>
-    <a class="row xp" data-tools="n8n|Apify|OpenAI API|Google Workspace" href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">
+    <a class="row xp" data-tools="n8n|Apify|OpenAI API|Google Workspace" href="#jobjet">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.4 2.6 2.6 6.4z"/><path d="m9.9 13.2 10.6-9.7"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">JobJet</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Scrapes job postings, scores how well each one fits me, writes a tailored resume for each and tracks them all in Google Sheets</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>n8n<br>Apify<br>OpenAI API<br>Google Workspace<span class="peek-host">github.com</span></span>
+      <span class="row-sub">Scrapes job postings, scores how well each one fits me, writes a tailored resume for each and tracks them all in Google Sheets</span><span class="row-tools"><span class="tag">n8n</span><span class="tag">Apify</span><span class="tag">OpenAI API</span><span class="tag">Google Workspace</span></span></div>
     </a>
-    <a class="row xp" data-tools="Python|scikit-learn|XGBoost" href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">
+    <a class="row xp" data-tools="Python|scikit-learn|XGBoost" href="#nfl-predictor">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.4 5.6c1.6 1.6-.2 6.3-4 10.1s-8.5 5.6-10.1 4-.2-6.3 4-10.1 8.5-5.6 10.1-4z"/><path d="m9.5 14.5 5-5M10.8 10.8l2.4 2.4M12.4 9.2l2.4 2.4M9.2 12.4l2.4 2.4"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">NFL outcome predictor</span><span class="row-date">2025</span></span>
-      <span class="row-sub">Predicts NFL games at 65% accuracy from 1,500+ past games and 54 engineered features with a soft-voting ensemble</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>Python<br>scikit-learn<br>XGBoost<span class="peek-host">github.com</span></span>
+      <span class="row-sub">Predicts NFL games at 65% accuracy from 1,500+ past games and 54 engineered features with a soft-voting ensemble</span><span class="row-tools"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span></span></div>
     </a>
   </div>
 </section>
@@ -106,18 +103,18 @@
 
   <h2 class="section">Experience</h2>
   <div class="rows">
-    <a class="row xp" href="https://www.capitalone.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#capital-one">
       <img class="logo fill" src="img/logos/capitalone.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">Capital One</span><span class="row-date on">Jun – Aug 2027</span></span>
       <span class="row-sub">Incoming Technology Intern (TIP) · New York, NY</span></div>
     </a>
-    <a class="row xp" href="https://www.onestream.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#onestream">
       <img class="logo" src="img/logos/onestream.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">OneStream Software</span><span class="row-date on">Jun – Aug 2026</span></span>
       <span class="row-sub">Associate SDET Intern · Remote</span>
       <ul class="bullets"><li>Built a golden-database reset pipeline with BACPAC, Azure DevOps, Azure CLI and T-SQL that gives automated tests stable data across 14 QA environments</li><li>Ran C#/.NET Playwright regression suites for a platform used by Costco, Comcast and Cox</li><li>Wrote Playwright tests with GitHub Copilot and Claude Code, reviewing, running and fixing all generated code</li></ul></div>
     </a>
-    <a class="row xp" href="https://atlantajewelers.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#atlanta-jewelers">
       <img class="logo fill" src="img/logos/atlantajewelers.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">Atlanta Jewelers</span><span class="row-date on">May – Dec 2025</span></span>
       <span class="row-sub">Data Management Intern · Buford, GA</span>
@@ -127,35 +124,35 @@
 
   <h2 class="section">Research</h2>
   <div class="rows">
-    <a class="row xp" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#moci">
       <img class="logo patch" src="img/logos/moci.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">UGA Small Satellite Research Laboratory</span><span class="row-date on">Feb – Jul 2026</span></span>
       <span class="row-sub">MOCI Flight Software Officer · Athens, GA</span>
       <ul class="bullets"><li>Wrote and debugged C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat</li><li>Finished the data-processing pipeline from the onboard computer to the Jetson TX2i payload and the S-band radio</li><li>Unit-tested 73 components and fixed scheduler, radio and Yocto build bugs, including one blocking downlink</li></ul></div>
     </a>
-    <a class="row xp" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#hasp">
       <img class="logo fill" src="img/logos/ugassrl.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">UGA Small Satellite Research Laboratory</span><span class="row-date on">Feb – Jul 2026</span></span>
       <span class="row-sub">HASP-2026 Camera Subsystem Developer · Athens, GA</span>
-      <ul class="bullets"><li>Built a multithreaded C++17 camera subsystem for a high-altitude balloon payload</li><li>Writes full-resolution images to SD and sends thumbnails through a thread-safe 4800-baud downlink queue, with 23 passing unit tests</li></ul></div>
+      <ul class="bullets"><li>Built a multithreaded C++17 camera subsystem for a high-altitude balloon payload</li><li>Writes full-resolution images to SD and sends thumbnails through a thread-safe 4800-baud downlink queue, with 23 passing unit tests</li></ul><span class="row-tools"><span class="tag">C++</span><span class="tag">Multithreading</span><span class="tag">Embedded Linux</span></span></div>
     </a>
-    <div class="row xp">
+    <a class="row xp" href="#edge-cloud">
       <img class="logo" src="img/logos/uga.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">UGA Edge/Cloud Research Laboratory</span><span class="row-date on">Feb – Sep 2025</span></span>
       <span class="row-sub">Undergraduate Research Intern · Athens, GA</span>
       <ul class="bullets"><li>Benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano</li><li>Compared CNNs, diffusion models and recommenders on latency, throughput and hardware use with jtop profiling</li></ul></div>
-    </div>
+    </a>
   </div>
 
   <h2 class="section">Leadership</h2>
   <div class="rows">
-    <a class="row xp" href="https://ieeesoutheastcon.org/" target="_blank" rel="noopener">
+    <a class="row xp" href="#ieee">
       <img class="logo" src="img/logos/ieee.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">IEEE SoutheastCon Robotics Team</span><span class="row-date on">2025 – 2026</span></span>
       <span class="row-sub">Software Officer · Athens, GA</span>
       <ul class="bullets"><li>Built Python and C++ odometry and sensor fusion for an autonomous ground robot and drone on Raspberry Pi and Jetson Orin Nano</li><li>Programmed servo control and hardware interfacing, placing 7th of 38 teams at SoutheastCon 2026</li></ul></div>
     </a>
-    <a class="row xp" href="https://devdogs.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#devdogs">
       <img class="logo fill" src="img/logos/devdogs.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">DevDogs@UGA</span><span class="row-date on">2025 – 2026</span></span>
       <span class="row-sub">Focus Lead · Athens, GA</span>
@@ -165,27 +162,27 @@
 
   <h2 class="section">Projects</h2>
   <div class="rows">
-    <a class="row xp" href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">
+    <a class="row xp" href="#trading-system">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12.5l3.5 3L20 8"/><path d="M15.5 8H20v4.5"/></svg></span>
-      <div class="xp-main"><span class="row-head"><span class="row-title">Autonomous equity trading system</span><span class="row-date on">2026</span></span></div>
+      <div class="xp-main"><span class="row-head"><span class="row-title">Autonomous equity trading system</span><span class="row-date on">2026</span></span><span class="row-tools"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">pandas</span><span class="tag">DuckDB</span><span class="tag">Alpaca API</span></span></div>
     </a>
-    <a class="row xp" href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">
+    <a class="row xp" href="#jobjet">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.4 2.6 2.6 6.4z"/><path d="m9.9 13.2 10.6-9.7"/></svg></span>
-      <div class="xp-main"><span class="row-head"><span class="row-title">JobJet</span><span class="row-date on">2026</span></span></div>
+      <div class="xp-main"><span class="row-head"><span class="row-title">JobJet</span><span class="row-date on">2026</span></span><span class="row-tools"><span class="tag">n8n</span><span class="tag">Apify</span><span class="tag">OpenAI API</span><span class="tag">Google Workspace</span></span></div>
     </a>
-    <a class="row xp" href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">
+    <a class="row xp" href="#nfl-predictor">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.4 5.6c1.6 1.6-.2 6.3-4 10.1s-8.5 5.6-10.1 4-.2-6.3 4-10.1 8.5-5.6 10.1-4z"/><path d="m9.5 14.5 5-5M10.8 10.8l2.4 2.4M12.4 9.2l2.4 2.4M9.2 12.4l2.4 2.4"/></svg></span>
-      <div class="xp-main"><span class="row-head"><span class="row-title">NFL outcome predictor</span><span class="row-date on">2025</span></span></div>
+      <div class="xp-main"><span class="row-head"><span class="row-title">NFL outcome predictor</span><span class="row-date on">2025</span></span><span class="row-tools"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span></span></div>
     </a>
   </div>
 
   <h2 class="section">Honors</h2>
   <ul class="plain">
-    <li><span class="award">Zell Miller Scholar<span class="info"><button class="info-btn" type="button" aria-label="About Zell Miller Scholar" aria-describedby="tip-1">i</button><span class="tip" role="tooltip" id="tip-1">Georgia’s top merit scholarship, covering full tuition at in-state public universities</span></span></span><span class="row-date on">2025 – present</span></li>
-    <li><span class="award">Dean’s List, Georgia Tech<span class="info"><button class="info-btn" type="button" aria-label="About Dean’s List, Georgia Tech" aria-describedby="tip-2">i</button><span class="tip" role="tooltip" id="tip-2">Recognized for strong academic performance while carrying a full-time course load</span></span></span><span class="row-date on">2026</span></li>
-    <li><span class="award">7th of 38, IEEE SoutheastCon Hardware Competition<span class="info"><button class="info-btn" type="button" aria-label="About 7th of 38, IEEE SoutheastCon Hardware Competition" aria-describedby="tip-3">i</button><span class="tip" role="tooltip" id="tip-3">Placed 7th of 38 university teams in IEEE SoutheastCon’s autonomous robotics competition as the team’s Software Officer</span></span></span><span class="row-date on">2026</span></li>
-    <li><span class="award">UGA Presidential Scholar<span class="info"><button class="info-btn" type="button" aria-label="About UGA Presidential Scholar" aria-describedby="tip-4">i</button><span class="tip" role="tooltip" id="tip-4">Awarded by the University of Georgia for earning a 4.0 GPA</span></span></span><span class="row-date on">2025</span></li>
-    <li><span class="award">Yale Entrepreneurial Society AI/ML Fellowship<span class="info"><button class="info-btn" type="button" aria-label="About Yale Entrepreneurial Society AI/ML Fellowship" aria-describedby="tip-5">i</button><span class="tip" role="tooltip" id="tip-5">Completed a selective fellowship cohort focused on AI and machine learning entrepreneurship</span></span></span><span class="row-date on">2025</span></li>
+    <li><span class="award">Zell Miller Scholar<span class="info"><button class="info-btn" type="button" aria-label="About Zell Miller Scholar" aria-describedby="tip-1"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.2v4.3M8 4.7v.05"/></svg></button><span class="tip" role="tooltip" id="tip-1">Georgia’s top merit scholarship, covering full tuition at in-state public universities</span></span></span><span class="row-date on">2025 – present</span></li>
+    <li><span class="award">Dean’s List, Georgia Tech<span class="info"><button class="info-btn" type="button" aria-label="About Dean’s List, Georgia Tech" aria-describedby="tip-2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.2v4.3M8 4.7v.05"/></svg></button><span class="tip" role="tooltip" id="tip-2">Recognized for strong academic performance while carrying a full-time course load</span></span></span><span class="row-date on">2026</span></li>
+    <li><span class="award">7th of 38, IEEE SoutheastCon Hardware Competition<span class="info"><button class="info-btn" type="button" aria-label="About 7th of 38, IEEE SoutheastCon Hardware Competition" aria-describedby="tip-3"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.2v4.3M8 4.7v.05"/></svg></button><span class="tip" role="tooltip" id="tip-3">Placed 7th of 38 university teams in IEEE SoutheastCon’s autonomous robotics competition as the team’s Software Officer</span></span></span><span class="row-date on">2026</span></li>
+    <li><span class="award">UGA Presidential Scholar<span class="info"><button class="info-btn" type="button" aria-label="About UGA Presidential Scholar" aria-describedby="tip-4"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.2v4.3M8 4.7v.05"/></svg></button><span class="tip" role="tooltip" id="tip-4">Awarded by the University of Georgia for earning a 4.0 GPA</span></span></span><span class="row-date on">2025</span></li>
+    <li><span class="award">Yale Entrepreneurial Society AI/ML Fellowship<span class="info"><button class="info-btn" type="button" aria-label="About Yale Entrepreneurial Society AI/ML Fellowship" aria-describedby="tip-5"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.2v4.3M8 4.7v.05"/></svg></button><span class="tip" role="tooltip" id="tip-5">Completed a selective fellowship cohort focused on AI and machine learning entrepreneurship</span></span></span><span class="row-date on">2025</span></li>
   </ul>
 </section>
 
@@ -209,6 +206,231 @@
     </li>
   </ul>
   <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+</section>
+
+<!-- Capital One -->
+<section class="view detail" id="capital-one" data-parent="resume" aria-labelledby="capital-one-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo fill" src="img/logos/capitalone.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="capital-one-title" tabindex="-1"><a href="https://www.capitalone.com/" target="_blank" rel="noopener">Capital One<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Incoming Technology Intern (TIP) · New York, NY · Jun – Aug 2027</p>
+    </div>
+  </div>
+  <p class="detail-lede">I’m joining Capital One’s Technology Internship Program in New York for summer 2027, from June 7 to August 13.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Selected after a final-round interview day made up of a technical case interview, a behavioral interview and an agentic technical interview</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://www.capitalone.com/" target="_blank" rel="noopener">Visit capitalone.com<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- OneStream Software -->
+<section class="view detail" id="onestream" data-parent="resume" aria-labelledby="onestream-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo" src="img/logos/onestream.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="onestream-title" tabindex="-1"><a href="https://www.onestream.com/" target="_blank" rel="noopener">OneStream Software<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Associate SDET Intern · Remote · Jun – Aug 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">I wrote and ran automated tests for OneStream’s enterprise finance software on the BUX QE team, for a platform used by clients and partners such as Costco, Comcast, Cox and Microsoft.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Used Python diff tools to find that Playwright tests were failing because they ran against shared demo applications that other teams kept changing</li><li>Built golden databases dedicated to testing and pointed about 92 test references at them</li><li>Built an Azure DevOps pipeline (BACPAC, Azure CLI, T-SQL) that copies the golden databases across 14 QA environments, with a rollback if a copy fails</li><li>Ran C#/.NET Playwright regression suites and wrote AI-assisted tests with GitHub Copilot and Claude Code, reviewing, running and fixing all generated code</li><li>Presented the work at the end of the internship</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>Automated tests got stable data across all 14 QA environments</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>C#</li><li>.NET</li><li>Playwright</li><li>Azure DevOps</li><li>Azure CLI</li><li>T-SQL</li><li>BACPAC</li><li>Python</li><li>GitHub Copilot</li><li>Claude Code</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://www.onestream.com/" target="_blank" rel="noopener">Visit onestream.com<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- UGA Small Satellite Research Laboratory -->
+<section class="view detail" id="moci" data-parent="resume" aria-labelledby="moci-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo patch" src="img/logos/moci.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="moci-title" tabindex="-1"><a href="https://smallsat.uga.edu/" target="_blank" rel="noopener">UGA Small Satellite Research Laboratory<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">MOCI Flight Software Officer · Athens, GA · Feb – Jul 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">I wrote C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat at UGA’s NASA and U.S. Air Force funded Small Satellite Research Laboratory. MOCI runs onboard 3D reconstruction with GPU-accelerated Structure-from-Motion on a Jetson TX2i.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Completed MOCI’s data processing mode, the pipeline that moves image data from the onboard computer to the Jetson TX2i payload for 3D surface reconstruction and then on to the S-band radio for downlink</li><li>Drove the data-processing and downlink pipelines across the onboard computer, the TX2i payload and the STX S-band radio over UART and SPI</li><li>Ran a unit-test pass across 73 flight software components</li><li>Fixed a scheduler stack overflow and an off-by-one bug in mission scheduling, corrected a radio channel mismatch and added a CCSDS downlink encoder</li><li>Found a file path bug in the Yocto Linux build that was blocking downlink</li><li>Handed the work off to the next flight software officer when I left</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>C</li><li>C++</li><li>NASA F Prime</li><li>Yocto Linux</li><li>UART</li><li>SPI</li><li>CCSDS</li><li>Jetson TX2i</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">Visit smallsat.uga.edu<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- HASP-2026 camera subsystem -->
+<section class="view detail" id="hasp" data-parent="projects" aria-labelledby="hasp-title">
+  <a class="back" href="#projects" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo fill" src="img/logos/ugassrl.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="hasp-title" tabindex="-1"><a href="https://smallsat.uga.edu/" target="_blank" rel="noopener">HASP-2026 camera subsystem<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">UGA Small Satellite Research Laboratory · Feb – Jul 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">The camera subsystem for UGA’s HASP-2026 high-altitude balloon payload, written in multithreaded C++17.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Designed a dual-output pipeline: full-resolution JPEGs with 32-byte image headers and CRC-32 checks go to an SD card</li><li>Thumbnails go to a thread-safe downlink queue sized for HASP’s 4800-baud radio link</li><li>Wrote 8 header files and 6 test files</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>23 passing unit tests</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>C++17</li><li>Multithreading</li><li>Embedded Linux</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">Visit smallsat.uga.edu<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- Atlanta Jewelers -->
+<section class="view detail" id="atlanta-jewelers" data-parent="resume" aria-labelledby="atlanta-jewelers-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo fill" src="img/logos/atlantajewelers.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="atlanta-jewelers-title" tabindex="-1"><a href="https://atlantajewelers.com/" target="_blank" rel="noopener">Atlanta Jewelers<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Data Management Intern · Buford, GA · May – Dec 2025</p>
+    </div>
+  </div>
+  <p class="detail-lede">I built and deployed a production Python pipeline that keeps SKU-level inventory in sync across 300,000+ products on Shopify and Amazon.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Wrote the pipeline in Python (csv, ftplib, crontab, smtplib) on the Shopify and Amazon REST and GraphQL APIs</li><li>Designed automated error handling, email alerts and scheduled batch runs so the data stays right and the storefront stays up</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>Cut manual inventory reconciliation by 15+ hours a week</li><li>Cut stock-out incidents by 30%</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>Python</li><li>REST APIs</li><li>GraphQL</li><li>Shopify</li><li>Amazon SP-API</li><li>cron</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://atlantajewelers.com/" target="_blank" rel="noopener">Visit atlantajewelers.com<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- UGA Edge/Cloud Research Laboratory -->
+<section class="view detail" id="edge-cloud" data-parent="resume" aria-labelledby="edge-cloud-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo" src="img/logos/uga.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="edge-cloud-title" tabindex="-1">UGA Edge/Cloud Research Laboratory</h1>
+      <p class="detail-meta">Undergraduate Research Intern · Athens, GA · Feb – Sep 2025</p>
+    </div>
+  </div>
+  <p class="detail-lede">I benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano to see what runs well at the edge with limited compute and memory.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Compared CNNs (ResNet), diffusion models (UNet) and matrix-factorization recommenders on latency, throughput and hardware use</li><li>Built reproducible evaluation pipelines with Git, jtop profiling, Transformers, NumPy, pandas and scikit-learn</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>Jetson Orin Nano</li><li>jtop</li><li>Transformers</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li></ul>
+</section>
+
+<!-- IEEE SoutheastCon Robotics Team -->
+<section class="view detail" id="ieee" data-parent="resume" aria-labelledby="ieee-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo" src="img/logos/ieee.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="ieee-title" tabindex="-1"><a href="https://ieeesoutheastcon.org/" target="_blank" rel="noopener">IEEE SoutheastCon Robotics Team<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Software Officer, UGA · Athens, GA · Aug 2025 – May 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">I helped design, program and test autonomous robots for the IEEE SoutheastCon hardware competition in Alabama.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Built Python and C++ odometry and sensor fusion for an autonomous ground robot and drone on a Raspberry Pi</li><li>Programmed servo actuation, hardware interfacing and system integration on a Jetson Orin Nano</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>Placed 7th of 38 university teams at SoutheastCon 2026</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>Python</li><li>C++</li><li>Raspberry Pi</li><li>Jetson Orin Nano</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://ieeesoutheastcon.org/" target="_blank" rel="noopener">Visit ieeesoutheastcon.org<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- DevDogs@UGA -->
+<section class="view detail" id="devdogs" data-parent="resume" aria-labelledby="devdogs-title">
+  <a class="back" href="#resume" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo fill" src="img/logos/devdogs.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="devdogs-title" tabindex="-1"><a href="https://devdogs.uga.edu/" target="_blank" rel="noopener">DevDogs@UGA<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Focus Lead · Athens, GA · Aug 2025 – May 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">As Focus Lead I guided an agile team building a full-stack community platform for UGA computer science students.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Designed the database schemas and built authentication and the REST API routes</li><li>Built a vote-weighted recommendation engine that suggests resources from each student’s interests</li><li>Ran code reviews and version control workflows and coordinated integration across the stack</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Drizzle</li><li>MySQL</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://devdogs.uga.edu/" target="_blank" rel="noopener">Visit devdogs.uga.edu<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a><a class="pill go" href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">View the code on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- Autonomous equity trading system -->
+<section class="view detail" id="trading-system" data-parent="projects" aria-labelledby="trading-system-title">
+  <a class="back" href="#projects" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <span class="logo glyph detail-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12.5l3.5 3L20 8"/><path d="M15.5 8H20v4.5"/></svg></span>
+    <div>
+      <h1 class="title detail-title" id="trading-system-title" tabindex="-1"><a href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">Autonomous equity trading system<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Personal project · Aug – Oct 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">A trading system I built and shipped on my own in about two months. It ranks stocks, picks the top ones and trades them through the Alpaca API with no manual trades.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Treated stock selection as a ranking problem: an XGBoost model scores a 270-stock universe on 21 engineered features and predicts which stocks will do best over the next 30 days</li><li>Stored market data in DuckDB and traded through the Alpaca API</li><li>Rebuilt validation with walk-forward cross-validation and information-coefficient scoring to rule out lookahead bias</li><li>Backed the system with an automated test suite so it could keep changing safely</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>18K lines of code, 1,177 tests and 412 commits</li><li>Grew a $100K paper account to $123K (+23%)</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>Python</li><li>XGBoost</li><li>DuckDB</li><li>pandas</li><li>Alpaca API</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">View the code on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- Community Resource Forum -->
+<section class="view detail" id="community-resource-forum" data-parent="projects" aria-labelledby="community-resource-forum-title">
+  <a class="back" href="#projects" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <img class="logo detail-logo fill" src="img/logos/devdogs.png" alt="" width="56" height="56">
+    <div>
+      <h1 class="title detail-title" id="community-resource-forum-title" tabindex="-1"><a href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">Community Resource Forum<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">DevDogs@UGA team project · Aug 2025 – May 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">A full-stack resource forum for UGA computer science students, built by the DevDogs team I led.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Designed the database schemas</li><li>Built authentication and the REST API routes</li><li>Built a vote-weighted recommendation engine that suggests resources from each student’s interests</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Drizzle</li><li>MySQL</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">View the code on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- JobJet -->
+<section class="view detail" id="jobjet" data-parent="projects" aria-labelledby="jobjet-title">
+  <a class="back" href="#projects" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <span class="logo glyph detail-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.4 2.6 2.6 6.4z"/><path d="m9.9 13.2 10.6-9.7"/></svg></span>
+    <div>
+      <h1 class="title detail-title" id="jobjet-title" tabindex="-1"><a href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">JobJet<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Personal project · Dec 2025 – Feb 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">An automated job search pipeline in n8n that finds postings, scores how well each one fits me and writes a tailored resume for it.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Scrapes job postings with Apify and ranks the openings</li><li>Scores how well each role fits my background with the OpenAI API</li><li>Writes a tailored, ATS-ready resume for each posting from a Google Docs template and saves it to Google Drive</li><li>Logs each posting’s details, match score, missing skills and apply link to Google Sheets, with upsert and dedupe so the tracker stays clean across runs</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>n8n</li><li>Apify</li><li>OpenAI API</li><li>Google Workspace</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">View the code on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
+</section>
+
+<!-- NFL outcome predictor -->
+<section class="view detail" id="nfl-predictor" data-parent="projects" aria-labelledby="nfl-predictor-title">
+  <a class="back" href="#projects" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Back</a>
+  <div class="detail-head">
+    <span class="logo glyph detail-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.4 5.6c1.6 1.6-.2 6.3-4 10.1s-8.5 5.6-10.1 4-.2-6.3 4-10.1 8.5-5.6 10.1-4z"/><path d="m9.5 14.5 5-5M10.8 10.8l2.4 2.4M12.4 9.2l2.4 2.4M9.2 12.4l2.4 2.4"/></svg></span>
+    <div>
+      <h1 class="title detail-title" id="nfl-predictor-title" tabindex="-1"><a href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">NFL outcome predictor<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></h1>
+      <p class="detail-meta">Personal project · Oct 2025 – Jan 2026</p>
+    </div>
+  </div>
+  <p class="detail-lede">A command-line tool that predicts NFL game outcomes from 1,500+ past games across all 32 teams.</p>
+  <h2 class="section">What I did</h2>
+  <ul class="bullets"><li>Engineered 54 rolling and matchup features, such as rest, recent form and home or away</li><li>Benchmarked Random Forest, Gradient Boosting and XGBoost, then deployed a soft-voting ensemble</li><li>Saved the models and preprocessing with joblib so predictions are repeatable</li></ul>
+  <h2 class="section">Results</h2>
+  <ul class="bullets"><li>65% accuracy with cross-validation and hyperparameter tuning</li></ul>
+  <h2 class="section">Built with</h2>
+  <ul class="chips"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>joblib</li></ul>
+  <div class="detail-links"><a class="pill go" href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">View the code on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg></a></div>
 </section>
 
 <!-- Home -->
@@ -238,14 +460,14 @@
 
   <h2 class="section">Experience</h2>
   <div class="rows">
-    <a class="row xp" href="https://www.capitalone.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#capital-one">
       <img class="logo fill" src="img/logos/capitalone.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">Capital One</span><span class="row-date on">Summer 2027</span></span>
         <span class="row-sub">Incoming Technology Intern (TIP) · New York, NY</span>
       </div>
     </a>
-    <a class="row xp" href="https://www.onestream.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#onestream">
       <img class="logo" src="img/logos/onestream.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">OneStream Software</span><span class="row-date on">Jun – Aug 2026</span></span>
@@ -253,7 +475,7 @@
         <ul class="bullets"><li>Built the golden-database pipeline behind automated tests across 14 QA environments</li></ul>
       </div>
     </a>
-    <a class="row xp" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#moci">
       <img class="logo patch" src="img/logos/moci.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">UGA Small Satellite Research Laboratory</span><span class="row-date on">Feb – Jul 2026</span></span>
@@ -261,7 +483,7 @@
         <ul class="bullets"><li>Flight software in NASA’s F Prime for MOCI, an Earth-imaging CubeSat</li><li>Camera subsystem for a high-altitude balloon payload</li></ul>
       </div>
     </a>
-    <a class="row xp" href="https://atlantajewelers.com/" target="_blank" rel="noopener">
+    <a class="row xp" href="#atlanta-jewelers">
       <img class="logo fill" src="img/logos/atlantajewelers.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">Atlanta Jewelers</span><span class="row-date on">May – Dec 2025</span></span>
@@ -269,26 +491,26 @@
         <ul class="bullets"><li>A Python pipeline that keeps 300,000+ products in sync across Shopify and Amazon</li></ul>
       </div>
     </a>
-    <div class="row xp">
+    <a class="row xp" href="#edge-cloud">
       <img class="logo" src="img/logos/uga.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">UGA Edge/Cloud Research Laboratory</span><span class="row-date on">Feb – Sep 2025</span></span>
         <span class="row-sub">Undergraduate Research Intern · Athens, GA</span>
         <ul class="bullets"><li>Benchmarked ML inference on an NVIDIA Jetson Orin Nano</li></ul>
       </div>
-    </div>
+    </a>
   </div>
 
   <h2 class="section">Leadership</h2>
   <div class="rows">
-    <a class="row xp" href="https://ieeesoutheastcon.org/" target="_blank" rel="noopener">
+    <a class="row xp" href="#ieee">
       <img class="logo" src="img/logos/ieee.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">IEEE SoutheastCon Robotics Team</span><span class="row-date on">2025 – 2026</span></span>
         <span class="row-sub">Software Officer · Athens, GA · 7th of 38 teams</span>
       </div>
     </a>
-    <a class="row xp" href="https://devdogs.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#devdogs">
       <img class="logo fill" src="img/logos/devdogs.png" alt="" width="44" height="44">
       <div class="xp-main">
         <span class="row-head"><span class="row-title">DevDogs@UGA</span><span class="row-date on">2025 – 2026</span></span>
@@ -299,41 +521,35 @@
 
   <h2 class="section">Projects</h2>
   <div class="rows">
-    <a class="row xp" href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">
+    <a class="row xp" href="#trading-system">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 12.5l3.5 3L20 8"/><path d="M15.5 8H20v4.5"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">Autonomous equity trading system</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Ranks 270 stocks with XGBoost and trades on its own</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>Python<br>XGBoost<br>DuckDB<br>pandas<span class="peek-host">github.com</span></span>
+      <span class="row-sub">Ranks 270 stocks with XGBoost and trades on its own</span><span class="row-tools"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">pandas</span><span class="tag">DuckDB</span><span class="tag">Alpaca API</span></span></div>
     </a>
-    <a class="row xp" href="https://smallsat.uga.edu/" target="_blank" rel="noopener">
+    <a class="row xp" href="#hasp">
       <img class="logo fill" src="img/logos/ugassrl.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">HASP-2026 camera subsystem</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Camera software for a high-altitude balloon payload</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>C++17<br>Multithreading<br>Embedded Linux<span class="peek-host">smallsat.uga.edu</span></span>
+      <span class="row-sub">Camera software for a high-altitude balloon payload</span><span class="row-tools"><span class="tag">C++</span><span class="tag">Multithreading</span><span class="tag">Embedded Linux</span></span></div>
     </a>
-    <a class="row xp" href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">
+    <a class="row xp" href="#community-resource-forum">
       <img class="logo fill" src="img/logos/devdogs.png" alt="" width="44" height="44">
       <div class="xp-main"><span class="row-head"><span class="row-title">Community Resource Forum</span><span class="row-date">2026</span></span>
-      <span class="row-sub">A resource forum for UGA CS students, built by a team I led</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>TypeScript<br>React, Next.js<br>Drizzle, MySQL<span class="peek-host">github.com</span></span>
+      <span class="row-sub">A resource forum for UGA CS students, built by a team I led</span><span class="row-tools"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Drizzle</span><span class="tag">MySQL</span></span></div>
     </a>
-    <a class="row xp" href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">
+    <a class="row xp" href="#jobjet">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.4 2.6 2.6 6.4z"/><path d="m9.9 13.2 10.6-9.7"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">JobJet</span><span class="row-date">2026</span></span>
-      <span class="row-sub">Finds jobs, scores the fit and writes a resume for each</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>n8n<br>Apify<br>OpenAI API<span class="peek-host">github.com</span></span>
+      <span class="row-sub">Finds jobs, scores the fit and writes a resume for each</span><span class="row-tools"><span class="tag">n8n</span><span class="tag">Apify</span><span class="tag">OpenAI API</span><span class="tag">Google Workspace</span></span></div>
     </a>
-    <a class="row xp" href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">
+    <a class="row xp" href="#nfl-predictor">
       <span class="logo glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.4 5.6c1.6 1.6-.2 6.3-4 10.1s-8.5 5.6-10.1 4-.2-6.3 4-10.1 8.5-5.6 10.1-4z"/><path d="m9.5 14.5 5-5M10.8 10.8l2.4 2.4M12.4 9.2l2.4 2.4M9.2 12.4l2.4 2.4"/></svg></span>
       <div class="xp-main"><span class="row-head"><span class="row-title">NFL outcome predictor</span><span class="row-date">2025</span></span>
-      <span class="row-sub">An ensemble model that picks NFL games at 65%</span></div>
-      <span class="peek" aria-hidden="true"><span class="peek-k">Built with</span>Python<br>scikit-learn<br>XGBoost<span class="peek-host">github.com</span></span>
+      <span class="row-sub">An ensemble model that picks NFL games at 65%</span><span class="row-tools"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span></span></div>
     </a>
   </div>
-  <p class="segue">More in <a href="#projects">Projects</a>, the full story in my <a href="#resume">Resume</a>, or reach me through <a href="#contact">Contact</a>.</p>
 
   <h2 class="section">Coursework</h2>
-  <ul class="courses bullets">
+  <ul class="courses">
     <li>Introduction to Artificial Intelligence</li>
     <li>Computer Organization and Programming</li>
     <li>Objects and Design</li>
@@ -350,6 +566,7 @@
     <li>pandas</li><li>DuckDB</li><li>MySQL</li><li>Docker</li><li>AWS</li><li>Azure DevOps</li>
     <li>Playwright</li><li>Git</li><li>Linux</li><li>NASA F Prime</li>
   </ul>
+  <p class="segue">More in <a href="#projects">Projects</a>, the full story in my <a href="#resume">Resume</a>, or reach me through <a href="#contact">Contact</a>.</p>
 </section>
 </main>
 </body>

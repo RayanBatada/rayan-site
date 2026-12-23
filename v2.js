@@ -30,18 +30,23 @@
   themeLabel();
 
   // Pages
-  var pages = ["home", "projects", "resume", "contact"];
+  // Any section.view is a page: the four main ones and a detail page per project and
+  // experience. A detail page lights up its parent in the rail (Projects or Resume).
   var links = document.querySelectorAll(".rail a[href^='#']");
   var other = document.querySelector(".rail .switch");
   var first = true;
+  var visited = 0;
   function show() {
     var page = location.hash.slice(1);
-    if (pages.indexOf(page) < 0) page = "home";
+    var el = page && document.getElementById(page);
+    if (!el || !el.classList.contains("view")) { page = "home"; el = document.getElementById("home"); }
+    var parent = el.dataset.parent || page;
     links.forEach(function (a) {
-      if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + parent) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
+    // Version 1 has no detail pages, so the switch goes to the parent page there.
+    other.href = other.dataset.base + (parent === "home" ? "" : "#" + parent);
     window.scrollTo(0, 0);
     if (first) { first = false; return; }
     document.getElementById(page + "-title").focus({ preventScroll: true });
@@ -49,7 +54,14 @@
   // The site puts you at the top itself; the browser restoring an old scroll position
   // after a reload made the page jump.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.addEventListener("hashchange", function () { root.classList.add("moved"); show(); });
+  window.addEventListener("hashchange", function () { root.classList.add("moved"); visited++; show(); });
+  // Back on a detail page returns to wherever you came from inside the site; opened
+  // straight from a link, it goes to the parent page.
+  document.querySelectorAll("[data-back]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (visited > 0) { e.preventDefault(); history.back(); }
+    });
+  });
   show();
 
   // Tabs: click, or arrow keys once a tab has focus.
@@ -106,8 +118,8 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".info")) document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
   });
-  // Project filter: one pill per tool, built from the projects themselves. A project shows
-  // when it uses any selected tool; with none selected ("all"), every project shows.
+  // Project filter: one pill per tool, built from the projects themselves. One tool is
+  // picked at a time; with none picked ("all"), every project shows.
   var box = document.querySelector("#projects .filters");
   if (box) {
     var projects = [].slice.call(document.querySelectorAll("#projects [data-tools]"));
@@ -126,8 +138,8 @@
       box.appendChild(b);
       return b;
     }
-    var all = pill("all", "");
-    names.forEach(function (n) { pill(n.toLowerCase().replace(/\s+/g, "-"), n); });
+    var all = pill("All", "");
+    names.forEach(function (n) { pill(n, n); });
     function apply() {
       var picked = Object.keys(chosen);
       var shown = 0;
@@ -145,9 +157,12 @@
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".pill-tag");
       if (!b) return;
-      if (!b.dataset.value) chosen = {};
-      else if (chosen[b.dataset.value]) delete chosen[b.dataset.value];
-      else chosen[b.dataset.value] = true;
+      // One tool at a time: picking a tool shows only its projects; picking it again,
+      // or "all", shows everything.
+      var v = b.dataset.value;
+      var wasOn = !!(v && chosen[v]);
+      chosen = {};
+      if (v && !wasOn) chosen[v] = true;
       apply();
     });
     box.hidden = false;

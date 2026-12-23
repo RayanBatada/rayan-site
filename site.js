@@ -65,8 +65,8 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".info")) document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
   });
-  // Project filter: one pill per tool, built from the projects themselves. A project shows
-  // when it uses any selected tool; with none selected ("all"), every project shows.
+  // Project filter: one pill per tool, built from the projects themselves. One tool is
+  // picked at a time; with none picked ("all"), every project shows.
   var box = document.querySelector("#projects .filters");
   if (box) {
     var projects = [].slice.call(document.querySelectorAll("#projects [data-tools]"));
@@ -85,8 +85,8 @@
       box.appendChild(b);
       return b;
     }
-    var all = pill("all", "");
-    names.forEach(function (n) { pill(n.toLowerCase().replace(/\s+/g, "-"), n); });
+    var all = pill("All", "");
+    names.forEach(function (n) { pill(n, n); });
     function apply() {
       var picked = Object.keys(chosen);
       var shown = 0;
@@ -104,9 +104,12 @@
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".pill-tag");
       if (!b) return;
-      if (!b.dataset.value) chosen = {};
-      else if (chosen[b.dataset.value]) delete chosen[b.dataset.value];
-      else chosen[b.dataset.value] = true;
+      // One tool at a time: picking a tool shows only its projects; picking it again,
+      // or "all", shows everything.
+      var v = b.dataset.value;
+      var wasOn = !!(v && chosen[v]);
+      chosen = {};
+      if (v && !wasOn) chosen[v] = true;
       apply();
     });
     box.hidden = false;
