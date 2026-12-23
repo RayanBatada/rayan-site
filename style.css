@@ -240,20 +240,6 @@ nav a[aria-current="page"] { color: var(--ink); }
   background: var(--quiet);
 }
 
-.courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  column-gap: 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.courses li {
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
 
 /* Project filter: soft filled tags in the site's sans; the picked one inverts. */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.4rem; }

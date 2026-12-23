@@ -310,32 +310,13 @@ a.row:focus-visible .row-date { opacity: 1; }
 
 /* The closing line at the bottom of Home: readable, with clear links to the other pages. */
 .segue {
-  margin-top: 3.25rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
+  margin-top: 3rem;
   color: var(--ink);
   font-size: 1.08rem;
   line-height: 1.6;
 }
 .segue a { color: var(--title); text-decoration-color: var(--muted); }
 
-.courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  column-gap: 1.5rem;
-  align-items: stretch;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.courses li {
-  display: flex;
-  align-items: center;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
 .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
 .chips li {
   padding: 0.25rem 0.75rem;
@@ -561,7 +542,6 @@ a.row:focus-visible .row-date { opacity: 1; }
   .back { margin-left: -5.35rem; }
   /* The project filter runs edge to edge under the title, from the logos' edge to the highlight's. */
   .filters, .filter-status { margin-left: -5.35rem; margin-right: -1rem; }
-  .courses { margin-right: -1rem; }
   .hero { margin-left: -5.35rem; margin-right: 0.5rem; }
   .bio { max-width: 34rem; }
 }
