@@ -1,11 +1,11 @@
-"""Build version 1 (index.html) from version 2 (v2.html).
+"""Build version 1 (v1.html) from version 2, the main page (index.html).
 
 Both versions show the same content: every page, row, logo, detail page, filter and copy
-button lives once, in v2.html. Version 1 keeps its own look: the words-in-a-header nav
+button lives once, in index.html. Version 1 keeps its own look: the words-in-a-header nav
 (partials/v1-header.html), a neutral palette, and each section as a row with its name on
 the left and its content on the right (v1.css, loaded after v2.css).
 
-Run after any change to v2.html:  uv run --with beautifulsoup4 python build-v1.py
+Run after any change to index.html:  uv run --with beautifulsoup4 python build-v1.py
 """
 from pathlib import Path
 
@@ -72,7 +72,7 @@ def regroup(soup: BeautifulSoup, section: Tag) -> None:
 
 
 def main() -> None:
-    soup = BeautifulSoup((HERE / "v2.html").read_text(), "html.parser")
+    soup = BeautifulSoup((HERE / "index.html").read_text(), "html.parser")
 
     # Version 1's stylesheet goes after the shared one.
     shared = soup.find("link", rel="stylesheet")
@@ -87,11 +87,11 @@ def main() -> None:
     for section in soup.find("main").find_all("section", class_="view", recursive=False):
         regroup(soup, section)
 
-    note = "<!-- Generated from v2.html by build-v1.py. Edit v2.html, then rebuild. -->\n"
+    note = "<!-- Version 1, generated from index.html by build-v1.py. Edit index.html, then rebuild. -->\n"
     html = str(soup)
     html = "<!doctype html>\n" + note + html[html.index("<html"):]
-    (HERE / "index.html").write_text(html)
-    print("index.html built")
+    (HERE / "v1.html").write_text(html)
+    print("v1.html built")
 
 
 if __name__ == "__main__":
