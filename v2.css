@@ -211,11 +211,20 @@ main {
 .rows[hidden] { display: none; }
 .row {
   position: relative;
+  isolation: isolate;
   display: block;
   padding: 0.85rem 1rem;
   border-radius: 0.9rem;
   color: inherit;
   text-decoration: none;
+}
+/* The hover highlight starts at the first character, not in the gap by the logo. */
+.row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 1rem;
+  border-radius: 0.9rem;
   transition: background-color 0.18s;
 }
 .row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -258,7 +267,7 @@ main {
 a.row:focus-visible { outline-offset: 0; }
 a.row:focus-visible .row-date { opacity: 1; }
 @media (hover: hover) {
-  a.row:hover { background: var(--hover); }
+  a.row:hover::before { background: var(--hover); }
   a.row:hover .row-date { opacity: 1; }
   a.row:hover .peek { opacity: 1; transform: none; }
 }
