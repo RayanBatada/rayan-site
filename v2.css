@@ -169,7 +169,7 @@ a { color: inherit; }
 main {
   max-width: 38rem;
   margin: 0 auto;
-  padding: clamp(2.5rem, 9vh, 6rem) 0 8rem;
+  padding: clamp(2.5rem, 9vh, 6rem) 0 4rem;
 }
 /* Centred on the screen counting the logos that hang off its left edge: shifted right by
    half the logo column so text and logos together sit in the middle. */
@@ -321,13 +321,16 @@ a.row:focus-visible .row-date { opacity: 1; }
 
 .courses {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  column-gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  column-gap: 1.5rem;
+  align-items: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .courses li {
+  display: flex;
+  align-items: center;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.98rem;
@@ -415,6 +418,41 @@ a.row:focus-visible .row-date { opacity: 1; }
   font: 500 0.8rem/1.55 var(--sans);
 }
 
+/* Home rows: one short line under the role instead of bullets. */
+.row-line { display: block; margin-top: 0.35rem; color: var(--ink); font-size: 0.98rem; line-height: 1.55; }
+
+/* Footer on every page: name on the left, links on the right. */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.site-foot a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+@media (hover: hover) { .site-foot a:hover { color: var(--title); text-decoration-color: currentColor; } }
+
+/* Icon links (footer, and beside the email on Home). */
+.icons { display: inline-flex; gap: 0.35rem; margin-left: 0.75rem; vertical-align: middle; }
+.site-foot nav { display: flex; gap: 0.35rem; }
+.icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.55rem; color: var(--muted); text-decoration: none; transition: color 0.15s, background-color 0.15s; }
+.icon svg { width: 1.2rem; height: 1.2rem; }
+.icon svg path { fill: currentColor; }
+.icon svg .cut { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; }
+@media (hover: hover) { .icon:hover { color: var(--title); background: var(--hover); } }
+
 /* Resume */
 .pill {
   display: inline-flex;
@@ -492,7 +530,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 }
 .avatar { height: auto; object-fit: cover; }
 .bio { max-width: 34rem; margin-top: 1.4rem; }
-.bio p { font-size: 1.02rem; line-height: 1.65; }
+.bio p { font-size: 1.02rem; line-height: 1.65; text-wrap: pretty; }
 
 /* Education and experience: the logo hangs in the margin left of the column, like a
    LinkedIn entry; on narrower screens it sits inline. */
@@ -512,16 +550,19 @@ a.row:focus-visible .row-date { opacity: 1; }
   .xp { display: block; }
   .xp .logo { position: absolute; top: 0.85rem; left: -4.35rem; width: 3.5rem; height: 3.5rem; border-radius: 0.85rem; }
   .row.xp { min-height: 5.2rem; }
+  .row.xp::before { left: -5.2rem; right: 0.14rem; }
   /* Headings line up with the logos' left edge; the entries keep their column. */
   .section, .title:not(.big):not(.detail-title) { margin-left: -5.35rem; }
   /* The right edge matches the row highlight's outer edge, as the left matches the logos. */
   .page-head { margin-right: -1rem; }
+  .site-foot { max-width: 44.35rem; }
   /* On a detail page the logo sits on the outer edge and the name starts at the text column. */
   .detail .detail-head { margin-left: -5.35rem; gap: 1.85rem; }
   .back { margin-left: -5.35rem; }
   /* The project filter runs edge to edge under the title, from the logos' edge to the highlight's. */
   .filters, .filter-status { margin-left: -5.35rem; margin-right: -1rem; }
-  .hero { margin-left: -5.35rem; margin-right: -1rem; }
+  .courses { margin-right: -1rem; }
+  .hero { margin-left: -5.35rem; margin-right: 0.5rem; }
   .bio { max-width: 34rem; }
 }
 
@@ -589,7 +630,7 @@ a.row:focus-visible .row-date { opacity: 1; }
   place-items: center;
   width: 2rem;
   height: 2rem;
-  margin-left: 0.15rem;
+  margin-left: -0.45rem;
   padding: 0;
   border-radius: 0.55rem;
   background: none;
