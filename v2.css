@@ -380,6 +380,9 @@ a.row:focus-visible .row-date { opacity: 1; }
 /* A logo that is already a full square tile (Capital One) fills its frame. */
 .logo.fill { padding: 0; object-fit: cover; }
 
+/* A round mission patch sits in its tile with only a hair of room. */
+.logo.patch { padding: 0.12rem; }
+
 /* Contact */
 .links { display: flex; flex-direction: column; gap: 0.15rem; padding: 0; list-style: none; }
 .links li { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0; }
