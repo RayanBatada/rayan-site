@@ -262,7 +262,6 @@ nav a[aria-current="page"] { color: var(--ink); }
 .site-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: 0.92rem; }
 .site-foot a { color: var(--quiet); }
 @media (hover: hover) { .site-foot a:hover { color: var(--ink); } }
-.bio { text-wrap: pretty; }
 
 /* Icon links (footer, and beside the email on Home). */
 .icons { display: inline-flex; gap: 0.35rem; margin-left: 0.75rem; vertical-align: middle; }
@@ -273,6 +272,17 @@ nav a[aria-current="page"] { color: var(--ink); }
 .icon svg .cut { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; }
 @media (hover: hover) { .icon:hover { color: var(--ink); background: rgba(127,127,127,.14); } }
 
+/* The photo floats at the top right and the text wraps around the circle itself, so lines
+   that pass below the photo use the full width. */
+.hero { display: block; }
+.hero::after { content: ""; display: block; clear: both; }
+.hero .avatar {
+  float: right;
+  margin: var(--photo-nudge, 0rem) 0 1rem 2rem;
+  shape-outside: circle(50%) content-box;
+  shape-margin: 1rem;
+}
+
 @media (max-width: 46rem) {
   body { padding-top: 2rem; }
   .top { flex-wrap: wrap; margin-bottom: 3.5rem; }
@@ -281,7 +291,7 @@ nav a[aria-current="page"] { color: var(--ink); }
   .label { margin-bottom: 0.4rem; }
   .label:empty { display: none; }
   .line, .rows li { flex-wrap: wrap; }
-  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .hero .avatar { float: none; display: block; margin: 0 0 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

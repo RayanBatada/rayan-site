@@ -434,6 +434,10 @@ a.row:focus-visible .row-date { opacity: 1; }
 .icon svg .cut { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; }
 @media (hover: hover) { .icon:hover { color: var(--title); background: var(--hover); } }
 
+/* Projects tab: the projects, then the experience where the same tools were used. */
+.group[hidden] { display: none; }
+.group-note { margin: -0.25rem 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+
 /* Resume */
 .pill {
   display: inline-flex;
@@ -511,7 +515,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 }
 .avatar { height: auto; object-fit: cover; }
 .bio { max-width: 34rem; margin-top: 1.4rem; }
-.bio p { font-size: 1.02rem; line-height: 1.65; text-wrap: pretty; }
+.bio p { font-size: 1.02rem; line-height: 1.65; }
 
 /* Education and experience: the logo hangs in the margin left of the column, like a
    LinkedIn entry; on narrower screens it sits inline. */
@@ -542,6 +546,8 @@ a.row:focus-visible .row-date { opacity: 1; }
   .back { margin-left: -5.35rem; }
   /* The project filter runs edge to edge under the title, from the logos' edge to the highlight's. */
   .filters, .filter-status { margin-left: -5.35rem; margin-right: -1rem; }
+  /* The closing line starts on the same outer edge as the headings and the footer. */
+  .segue { margin-left: -5.35rem; }
   .hero { margin-left: -5.35rem; margin-right: 0.5rem; }
   .bio { max-width: 34rem; }
 }
@@ -597,6 +603,17 @@ a.row:focus-visible .row-date { opacity: 1; }
   .info:hover .info-btn { color: var(--title); }
 }
 
+/* The photo floats at the top right and the text wraps around the circle itself, so lines
+   that pass below the photo use the full width. */
+.hero { display: block; }
+.hero::after { content: ""; display: block; clear: both; }
+.hero .avatar {
+  float: right;
+  margin: var(--photo-nudge, 0rem) 0 1rem 2rem;
+  shape-outside: circle(50%) content-box;
+  shape-margin: 1rem;
+}
+
 /* Contact */
 .links { display: flex; flex-direction: column; gap: 0.15rem; padding: 0; list-style: none; }
 .links li { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0; }
@@ -644,7 +661,7 @@ a.row:focus-visible .row-date { opacity: 1; }
   .rail-group { flex-direction: row; margin: 0; padding: 0; }
   .rail [data-label]::after { display: none; }
   main { margin: 0; max-width: none; padding: 3rem 1.35rem 8rem; left: 0; }
-  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .hero .avatar { float: none; display: block; margin: 0 0 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

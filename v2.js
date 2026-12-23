@@ -153,7 +153,11 @@
       [].forEach.call(box.children, function (b) {
         b.setAttribute("aria-pressed", b.dataset.value ? (chosen[b.dataset.value] ? "true" : "false") : (picked.length ? "false" : "true"));
       });
-      note.textContent = picked.length ? "Showing " + shown + " of " + projects.length + " projects" : "";
+      // A group (projects, experience) hides when none of its rows match.
+      [].forEach.call(document.querySelectorAll("#projects .group"), function (g) {
+        g.hidden = !g.querySelector("[data-tools]:not([hidden])");
+      });
+      note.textContent = picked.length ? "Showing " + shown + " of " + projects.length : "";
     }
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".pill-tag");
