@@ -179,10 +179,12 @@ main {
   text-underline-offset: 0.2em;
 }
 .lede { margin-bottom: 2.25rem; }
+/* Section headings outrank entry titles (1.28rem) and sit under page titles (1.85rem). */
 .section {
-  margin: 3.25rem 0 0.75rem;
+  margin: 3.5rem 0 0.85rem;
   color: var(--title);
-  font: 600 1.05rem/1.4 var(--sans);
+  font: 500 1.6rem/1.25 var(--serif);
+  letter-spacing: -0.01em;
 }
 
 /* Tabs on the home page. */
