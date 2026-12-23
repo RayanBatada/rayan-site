@@ -198,8 +198,22 @@
       var name = r.querySelector(".row-title").textContent;
       r.dataset.tools.split("|").forEach(function (t) { (users[t] = users[t] || []).push(name); });
     });
-    var tools = Object.keys(users);
-    var featured = (box.dataset.featured || "").split("|").filter(function (t) { return users[t]; });
+    // A main-tools button can stand for one tool ("Python") or a group ("SQL=MySQL,T-SQL").
+    var groups = {};
+    var featured = (box.dataset.featured || "").split("|").map(function (entry) {
+      var part = entry.split("=");
+      var members = (part[1] ? part[1].split(",") : [part[0]]).filter(function (t) { return users[t]; });
+      if (!members.length) return null;
+      if (part[1]) groups[part[0]] = members;
+      return part[0];
+    }).filter(Boolean);
+    function membersOf(label) { return groups[label] || [label]; }
+    function usersOf(label) {
+      var names = [];
+      membersOf(label).forEach(function (t) { users[t].forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); }); });
+      return names;
+    }
+    var tools = Object.keys(users).concat(Object.keys(groups).filter(function (g) { return !users[g]; }));
     var exact = null, shown = [], active = -1;
     function pill(label, value) {
       var b = document.createElement("button");
@@ -220,7 +234,7 @@
       var q = input.value.trim().toLowerCase(), n = 0;
       rows.forEach(function (r) {
         var uses = r.dataset.tools.split("|");
-        var on = exact ? uses.indexOf(exact) >= 0
+        var on = exact ? membersOf(exact).some(function (t) { return uses.indexOf(t) >= 0; })
           : !q || words(r).indexOf(q) >= 0 || uses.some(function (t) { return t.toLowerCase().indexOf(q) >= 0; });
         r.hidden = !on;
         if (on) n++;
@@ -253,7 +267,7 @@
       shown.sort(function (a, b) {
         var rank = function (t) { t = t.toLowerCase(); return t === q ? 0 : t.indexOf(q) === 0 ? 1 : 2; };
         var pa = rank(a), pb = rank(b);
-        return pa - pb || users[b].length - users[a].length || a.toLowerCase().localeCompare(b.toLowerCase());
+        return pa - pb || usersOf(b).length - usersOf(a).length || a.toLowerCase().localeCompare(b.toLowerCase());
       });
       shown = shown.slice(0, 6);
       list.textContent = "";
@@ -265,7 +279,8 @@
         name.textContent = t;
         var where = document.createElement("span");
         where.className = "n";
-        where.textContent = users[t].length === 1 ? users[t][0] : users[t].length + " projects";
+        var who = usersOf(t);
+        where.textContent = who.length === 1 ? who[0] : who.length + " projects";
         li.appendChild(name);
         li.appendChild(where);
         li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(t); });

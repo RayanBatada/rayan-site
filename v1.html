@@ -21,7 +21,7 @@
 <link as="font" crossorigin="" href="fonts/figtree.woff2" rel="preload" type="font/woff2"/>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t;var p=location.hash.slice(1);if(/^[a-z0-9-]+$/.test(p)&&p!=="home"){var s=document.createElement("style");s.id="boot-page";s.textContent=":root #"+p+".view{display:block}:root #home{display:none}";document.head.appendChild(s)}})()</script>
 <link href="v2.css?v=76" rel="stylesheet"/><link href="v1.css?v=3" rel="stylesheet"/>
-<script defer="" src="v2.js?v=19"></script>
+<script defer="" src="v2.js?v=20"></script>
 </head>
 <body class="v1">
 <header class="top">
@@ -65,7 +65,7 @@
 <input aria-autocomplete="list" aria-controls="tool-list" aria-expanded="false" aria-label="Search projects by tool or name" autocomplete="off" id="tool-q" placeholder="Search a tool or project" role="combobox" spellcheck="false" type="search"/>
 <ul aria-label="Matching tools" class="tool-list" hidden="" id="tool-list" role="listbox"></ul>
 </div>
-<div aria-label="Main tools" class="filters" data-featured="Python|C++|C|C#|TypeScript|React|Next.js|PyTorch|TensorFlow|XGBoost|scikit-learn|Docker|MySQL|Playwright|FreeRTOS|OpenAI API" hidden="" role="group"></div><p aria-live="polite" class="filter-status" id="filter-status" role="status"></p><div class="rows">
+<div aria-label="Main tools" class="filters" data-featured="Python|C++|C|C#|TypeScript|React|Next.js|SQL=MySQL,T-SQL,DuckDB|PyTorch|TensorFlow|XGBoost|scikit-learn|Docker|Playwright|FreeRTOS|AI tools=OpenAI API,Claude Code,GitHub Copilot" hidden="" role="group"></div><p aria-live="polite" class="filter-status" id="filter-status" role="status"></p><div class="rows">
 <a class="row xp" data-tools="Python|XGBoost|pandas|DuckDB|Alpaca API" href="#trading-system">
 <img alt="" class="logo fill" height="44" src="img/logos/trading.jpg" width="44"/>
 <div class="xp-main"><span class="row-head"><span class="row-title">Autonomous Equity Trading System</span><span class="row-date on">2026</span></span>
