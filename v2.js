@@ -80,12 +80,12 @@
     btn.addEventListener("click", function () {
       var text = btn.dataset.copy;
       var done = function () {
-        btn.textContent = "Copied";
         btn.classList.add("done");
+        btn.setAttribute("aria-label", "Email address copied");
         status.textContent = text + " copied to your clipboard.";
         setTimeout(function () {
-          btn.textContent = "Copy";
           btn.classList.remove("done");
+          btn.setAttribute("aria-label", "Copy email address");
           status.textContent = "";
         }, 1800);
       };
