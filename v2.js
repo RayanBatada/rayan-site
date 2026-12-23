@@ -229,7 +229,11 @@
         var on = b.dataset.value ? b.dataset.value === exact : !exact && !q;
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      note.textContent = n === rows.length ? "" : n ? "Showing " + n + " of " + rows.length : "Nothing matches \u201c" + input.value.trim() + "\u201d";
+      var said = "\u201c" + input.value.trim() + "\u201d";
+      note.textContent = n === rows.length ? ""
+        : !n ? "Nothing matches " + said
+        : exact ? n + (n === 1 ? " project uses " : " projects use ") + exact
+        : n + (n === 1 ? " project matches " : " projects match ") + said;
     }
     function close() {
       list.hidden = true;
