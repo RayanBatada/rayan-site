@@ -92,12 +92,13 @@
     btn.addEventListener("click", function () {
       var text = btn.dataset.copy;
       var done = function () {
+        var label = btn.getAttribute("aria-label");
         btn.classList.add("done");
-        btn.setAttribute("aria-label", "Email address copied");
+        btn.setAttribute("aria-label", "Copied");
         status.textContent = text + " copied to your clipboard.";
         setTimeout(function () {
           btn.classList.remove("done");
-          btn.setAttribute("aria-label", "Copy email address");
+          btn.setAttribute("aria-label", label);
           status.textContent = "";
         }, 1800);
       };
