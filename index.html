@@ -10,8 +10,8 @@
 <link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t})()</script>
-<link rel="stylesheet" href="style.css?v=14">
-<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script src="site.js?v=7" defer></script>
 </head>
 <body>
 <header class="top">
@@ -49,8 +49,12 @@
 <main>
 <section class="view" id="projects" aria-labelledby="projects-title">
   <h1 class="sr-only" id="projects-title" tabindex="-1">Projects</h1>
+  <div class="block filter-block"><p class="label">Filter</p><div>
+    <div class="filters" role="group" aria-label="Filter projects by tool" hidden></div>
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+  </div></div>
 
-  <div class="block">
+  <div class="block" data-tools="Python|XGBoost|pandas|DuckDB|Alpaca API">
     <p class="label">2026</p>
     <div>
       <h2><a href="https://github.com/RayanBatada/autonomous-equity-trading-system" target="_blank" rel="noopener">Autonomous equity trading system</a></h2>
@@ -59,7 +63,7 @@
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" data-tools="C++|Multithreading|Embedded Linux">
     <p class="label">2026</p>
     <div>
       <h2>HASP-2026 camera subsystem</h2>
@@ -68,7 +72,7 @@
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" data-tools="TypeScript|React|Next.js|Drizzle|MySQL">
     <p class="label">2026</p>
     <div>
       <h2><a href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener">Community Resource Forum</a></h2>
@@ -77,7 +81,7 @@
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" data-tools="n8n|Apify|OpenAI API|Google Workspace">
     <p class="label">2026</p>
     <div>
       <h2><a href="https://github.com/RayanBatada/jobjet-job-pipeline" target="_blank" rel="noopener">JobJet</a></h2>
@@ -86,7 +90,7 @@
     </div>
   </div>
 
-  <div class="block">
+  <div class="block" data-tools="Python|scikit-learn|XGBoost">
     <p class="label">2025</p>
     <div>
       <h2><a href="https://github.com/RayanBatada/Football-Predictor" target="_blank" rel="noopener">NFL outcome predictor</a></h2>
@@ -206,10 +210,10 @@
           <h1 class="big" id="home-title" tabindex="-1">Rayan Batada</h1>
           <p class="headline">CS @ <a href="https://www.cc.gatech.edu/" target="_blank" rel="noopener">Georgia Tech</a>, incoming TIP Intern @ <a href="https://www.capitalone.com/" target="_blank" rel="noopener">Capital One</a></p>
           <p class="email"><a href="mailto:rbatada3@gatech.edu">rbatada3@gatech.edu</a></p>
+          <p class="bio">I study computer science at Georgia Tech, concentrating in Information Internetworks and AI. I like building software that runs on its own, and I’m most interested in ML, systems and agents.</p>
         </div>
         <img class="avatar" src="img/rayan.jpg" alt="Rayan Batada" width="480" height="480">
       </div>
-      <p class="bio">I study computer science at Georgia Tech, concentrating in Information Internetworks and AI. I like building software that runs on its own, and I’m most interested in ML, systems and agents.</p>
     </div>
   </div>
   <div class="block">

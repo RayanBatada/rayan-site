@@ -65,4 +65,51 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".info")) document.querySelectorAll(".info.open").forEach(function (o) { o.classList.remove("open"); });
   });
+  // Project filter: one pill per tool, built from the projects themselves. A project shows
+  // when it uses any selected tool; with none selected ("all"), every project shows.
+  var box = document.querySelector("#projects .filters");
+  if (box) {
+    var projects = [].slice.call(document.querySelectorAll("#projects [data-tools]"));
+    var tools = {};
+    projects.forEach(function (p) { p.dataset.tools.split("|").forEach(function (x) { tools[x] = true; }); });
+    var names = Object.keys(tools).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); });
+    var chosen = {};
+    var note = document.getElementById("filter-status");
+    function pill(label, value) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill-tag";
+      b.textContent = label;
+      b.dataset.value = value;
+      b.setAttribute("aria-pressed", "false");
+      box.appendChild(b);
+      return b;
+    }
+    var all = pill("all", "");
+    names.forEach(function (n) { pill(n.toLowerCase().replace(/\s+/g, "-"), n); });
+    function apply() {
+      var picked = Object.keys(chosen);
+      var shown = 0;
+      projects.forEach(function (p) {
+        var uses = p.dataset.tools.split("|");
+        var on = !picked.length || uses.some(function (u) { return chosen[u]; });
+        p.hidden = !on;
+        if (on) shown++;
+      });
+      [].forEach.call(box.children, function (b) {
+        b.setAttribute("aria-pressed", b.dataset.value ? (chosen[b.dataset.value] ? "true" : "false") : (picked.length ? "false" : "true"));
+      });
+      note.textContent = picked.length ? "Showing " + shown + " of " + projects.length + " projects" : "";
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".pill-tag");
+      if (!b) return;
+      if (!b.dataset.value) chosen = {};
+      else if (chosen[b.dataset.value]) delete chosen[b.dataset.value];
+      else chosen[b.dataset.value] = true;
+      apply();
+    });
+    box.hidden = false;
+    apply();
+  }
 })();

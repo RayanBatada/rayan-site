@@ -166,14 +166,15 @@ nav a[aria-current="page"] { color: var(--ink); }
 
 /* Home: the name and photo, a one-line headline, email, then a short bio. */
 .intro-block { margin-bottom: 4.5rem; }
-.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.hero { display: flex; align-items: flex-start; justify-content: space-between; gap: clamp(1.5rem, 4vw, 3rem); }
 .big { margin-bottom: 0.35rem; font: 450 clamp(2.1rem, 1.6rem + 1.4vw, 2.7rem)/1.1 var(--serif); letter-spacing: -0.01em; }
 .headline { font-size: 1.05rem; }
 .email { margin-top: 0.2rem; font-size: 0.95rem; }
 .email a { color: var(--quiet); }
 .avatar {
   flex: none;
-  width: clamp(5rem, 4rem + 3vw, 6.25rem);
+  width: clamp(7rem, 4rem + 6vw, 10.5rem);
+  margin-top: var(--photo-nudge, 0.24rem);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -243,6 +244,23 @@ nav a[aria-current="page"] { color: var(--ink); }
 .courses { columns: 2; column-gap: 2rem; }
 .courses li { break-inside: avoid; margin-bottom: 0.4rem; }
 .courses.bullets li + li { margin-top: 0; }
+
+/* Project filter pills: outlined, lowercase, mono; the selected ones light up. */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.4rem; }
+.pill-tag {
+  padding: 0.32rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--quiet);
+  font: 400 0.85rem/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.pill-tag[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+@media (hover: hover) { .pill-tag:hover { border-color: var(--quiet); color: var(--ink); } }
+.filter-status { min-height: 1.4em; margin-bottom: 0.6rem; color: var(--quiet); font-size: 0.85rem; }
+[data-tools][hidden] { display: none !important; }
 
 @media (max-width: 46rem) {
   body { padding-top: 2rem; }
