@@ -390,6 +390,8 @@ a.row:focus-visible .row-date { opacity: 1; }
   .xp { display: block; }
   .xp .logo { position: absolute; top: 0.8rem; left: -3.6rem; }
   .row.xp { min-height: 4.4rem; }
+  /* Headings line up with the logos' left edge; the entries keep their column. */
+  .section, .title:not(.big) { margin-left: -4.6rem; }
 }
 
 .logo.glyph { display: grid; place-items: center; color: #3d3935; }
