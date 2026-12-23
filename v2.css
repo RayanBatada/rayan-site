@@ -144,9 +144,14 @@ a { color: inherit; }
 /* The column. It starts about a third of the way in and leaves room on the right for
    the previews. */
 main {
-  max-width: 37rem;
-  margin-left: max(5.5rem, 30vw);
-  padding: clamp(2.5rem, 11vh, 9.5rem) 1.5rem 9rem 0;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vh, 6rem) 0 8rem;
+}
+/* Centred on the screen counting the logos that hang off its left edge: shifted right by
+   half the logo column so text and logos together sit in the middle. */
+@media (min-width: 62rem) {
+  main { position: relative; left: 2.3rem; }
 }
 .view { display: none; scroll-margin-top: 100vh; animation: arrive 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 #home, .view:target { display: block; }
@@ -175,7 +180,7 @@ main {
 }
 .lede { margin-bottom: 2.25rem; }
 .section {
-  margin: clamp(3.25rem, 8vh, 5rem) 0 1rem;
+  margin: 3.25rem 0 0.75rem;
   color: var(--title);
   font: 600 1.05rem/1.4 var(--sans);
 }
@@ -273,6 +278,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 }
 @media (hover: none) { .row-date { opacity: 1; } }
 @media (max-width: 80rem), (hover: none) { .peek { display: none; } }
+@media (max-width: 62rem) { main { padding-left: 5.5rem; padding-right: 1.5rem; max-width: 46rem; } }
 
 .segue { margin-top: 1.75rem; color: var(--muted); }
 
@@ -465,7 +471,7 @@ a.row:focus-visible .row-date { opacity: 1; }
   .rail a[aria-current="page"] { --cut: var(--hover); background: var(--hover); box-shadow: none; }
   .rail-gap { width: 0.35rem; height: auto; }
   .rail [data-label]::after { display: none; }
-  main { margin: 0; max-width: none; padding: 3rem 1.35rem 8rem; }
+  main { margin: 0; max-width: none; padding: 3rem 1.35rem 8rem; left: 0; }
   .courses { columns: 1; }
   .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
 }
