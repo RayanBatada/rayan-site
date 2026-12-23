@@ -4,134 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rayan Batada</title>
-<meta name="description" content="Rayan Batada studies computer science at Georgia Tech and builds software that keeps running on its own: CubeSat flight software, an automated trading system, and inventory pipelines.">
+<meta name="description" content="Rayan Batada: CS at Georgia Tech, incoming Technology Intern at Capital One. Projects, resume and contact.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="preload" href="fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.dataset.theme=t})()</script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="site.js?v=3" defer></script>
 </head>
 <body>
 <header class="top">
-  <a class="name" href="#" id="name">Rayan Batada</a>
-  <button class="theme" type="button" id="theme" aria-label="Switch between light and dark">
-    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
-  </button>
+  <p class="name">Rayan Batada</p>
+  <nav aria-label="Site">
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <mask id="moon-cut">
+          <rect width="24" height="24" fill="#fff"/>
+          <circle class="cut" cx="17" cy="7" r="7" fill="#000"/>
+        </mask>
+        <circle class="core" cx="12" cy="12" r="8.5" fill="currentColor" mask="url(#moon-cut)"/>
+        <g class="rays" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <line x1="12" y1="1.6" x2="12" y2="3.4"/>
+          <line x1="12" y1="20.6" x2="12" y2="22.4"/>
+          <line x1="1.6" y1="12" x2="3.4" y2="12"/>
+          <line x1="20.6" y1="12" x2="22.4" y2="12"/>
+          <line x1="4.65" y1="4.65" x2="5.9" y2="5.9"/>
+          <line x1="18.1" y1="18.1" x2="19.35" y2="19.35"/>
+          <line x1="4.65" y1="19.35" x2="5.9" y2="18.1"/>
+          <line x1="18.1" y1="5.9" x2="19.35" y2="4.65"/>
+        </g>
+      </svg>
+    </button>
+  </nav>
 </header>
 
 <main>
+<section class="view" id="projects" aria-labelledby="projects-title">
+  <h1 class="sr-only" id="projects-title" tabindex="-1">Projects</h1>
+
+  <div class="block">
+    <p class="label">2026</p>
+    <div>
+      <h2><a href="https://github.com/RayanBatada/autonomous-equity-trading-system">Autonomous equity trading system</a></h2>
+      <p>Ranks 270 stocks with an XGBoost model on 21 features and trades the top picks through the Alpaca API on its own. Walk-forward validated. Grew a $100K paper account to $123K.</p>
+      <p class="sub">Python, XGBoost, DuckDB, pandas</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="label">2026</p>
+    <div>
+      <h2>HASP-2026 camera subsystem</h2>
+      <p>Multithreaded camera software for a high-altitude balloon payload. Saves full-resolution images to SD and streams thumbnails over a 4800-baud downlink. 23 unit tests.</p>
+      <p class="sub">C++17, embedded Linux</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="label">2026</p>
+    <div>
+      <h2><a href="https://github.com/DevDogsUGA/Community-Resource-Forum">Community Resource Forum</a></h2>
+      <p>A resource forum for UGA CS students, built by a DevDogs team I led. Schemas, authentication, REST API and a vote-weighted recommendation engine.</p>
+      <p class="sub">TypeScript, React, Next.js, Drizzle, MySQL</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="label">2026</p>
+    <div>
+      <h2><a href="https://github.com/RayanBatada/jobjet-job-pipeline">JobJet</a></h2>
+      <p>Scrapes job postings, scores how well each one fits me, writes a tailored resume for each and tracks them all in Google Sheets.</p>
+      <p class="sub">n8n, Apify, OpenAI API, Google Workspace APIs</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="label">2025</p>
+    <div>
+      <h2><a href="https://github.com/RayanBatada/Football-Predictor">NFL outcome predictor</a></h2>
+      <p>Predicts NFL games from 1,500+ past games and 54 engineered features with a soft-voting ensemble. 65% accuracy.</p>
+      <p class="sub">Python, scikit-learn, XGBoost</p>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="resume" aria-labelledby="resume-title">
-  <div class="resume-head">
-    <h1 id="resume-title" tabindex="-1">Resume</h1>
-    <a class="button" href="Rayan_Batada_Resume.pdf" download="Rayan_Batada_Resume.pdf">Download resume (PDF)</a>
+  <h1 class="sr-only" id="resume-title" tabindex="-1">Resume</h1>
+
+  <div class="block">
+    <p class="label">Resume</p>
+    <div><a class="download" href="Rayan_Batada_Resume.pdf" download="Rayan_Batada_Resume.pdf">Download resume (PDF)</a></div>
   </div>
 
-  <h2>Education</h2>
-  <div class="entry">
-    <h3>Georgia Institute of Technology</h3>
-    <p class="meta"><span>B.S. in Computer Science, Information Internetworks &amp; AI</span><span class="when">Expected May 2028</span></p>
-    <p>College of Computing, Atlanta, GA. GPA 3.64. Coursework: Computer Organization (<span class="nw">LC-3</span>, C), Data Structures &amp; Algorithms, Artificial Intelligence, Linear Algebra.</p>
+  <div class="block">
+    <h2 class="label">Education</h2>
+    <div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://www.gatech.edu/">Georgia Institute of Technology</a></h3><span class="when">Expected May 2028</span></div>
+        <p class="sub">B.S. Computer Science, Information Internetworks &amp; AI. GPA 3.64.</p>
+      </div>
+    </div>
   </div>
 
-  <h2>Experience</h2>
-  <div class="entry">
-    <h3>Capital One</h3>
-    <p class="meta"><span>Incoming Technology Intern, New York, NY</span><span class="when">Jun – Aug 2027</span></p>
-    <p>Selected for the Technology Internship Program after a final-round interview day.</p>
-  </div>
-  <div class="entry">
-    <h3>OneStream Software</h3>
-    <p class="meta"><span>Associate SDET Intern, Remote</span><span class="when">Jun – Aug 2026</span></p>
-    <p>Built a golden-database pipeline in Azure DevOps (BACPAC, Azure CLI, T-SQL) that gives automated tests stable data across 14 QA environments. Ran C#/.NET Playwright regression suites for a platform used by Costco, Comcast and Cox, and wrote AI-assisted tests with Copilot and Claude Code. Received a return offer.</p>
-  </div>
-  <div class="entry">
-    <h3>Atlanta Jewelers</h3>
-    <p class="meta"><span>Data Management Intern, Buford, GA</span><span class="when">May – Dec 2025</span></p>
-    <p>Built a Python pipeline that keeps inventory in sync across 300,000+ products on Shopify and Amazon, with error handling, email alerts and scheduled batch runs. Cut manual reconciliation by 15+ hours a week and stock-outs by 30%.</p>
-  </div>
-
-  <h2>Research</h2>
-  <div class="entry">
-    <h3>UGA Small Satellite Research Laboratory</h3>
-    <p class="meta"><span>MOCI Flight Software Officer, Athens, GA</span><span class="when">Feb – Jul 2026</span></p>
-    <p>Wrote C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat. Finished the data-processing pipeline from the onboard computer to the Jetson TX2i payload, ran unit tests across 73 components, and fixed scheduler, radio and Yocto build bugs, including one that was blocking downlink.</p>
-  </div>
-  <div class="entry">
-    <h3>UGA Small Satellite Research Laboratory</h3>
-    <p class="meta"><span>HASP-2026 Camera Subsystem Developer, Athens, GA</span><span class="when">Feb – Jul 2026</span></p>
-    <p>Built a multithreaded C++17 camera subsystem for a high-altitude balloon payload (23 passing unit tests) that saves full-resolution images to SD and sends thumbnails through a thread-safe 4800-baud downlink queue.</p>
-  </div>
-  <div class="entry">
-    <h3>UGA Edge/Cloud Research Laboratory</h3>
-    <p class="meta"><span>Undergraduate Research Intern, Athens, GA</span><span class="when">Feb – Sep 2025</span></p>
-    <p>Benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano, comparing CNNs, diffusion models and recommenders on latency, throughput and hardware use with jtop profiling.</p>
+  <div class="block">
+    <h2 class="label">Experience</h2>
+    <div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://www.capitalone.com/">Capital One</a></h3><span class="when">Jun – Aug 2027</span></div>
+        <p class="sub">Incoming Technology Intern (TIP), New York</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://www.onestream.com/">OneStream Software</a></h3><span class="when">Jun – Aug 2026</span></div>
+        <p class="sub">Associate SDET Intern, remote. Return offer.</p>
+        <p>Built a golden-database pipeline in Azure DevOps (BACPAC, Azure CLI, T-SQL) that gives automated tests stable data across 14 QA environments. Ran C#/.NET Playwright regression suites for a platform used by Costco, Comcast and Cox.</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://atlantajewelers.com/">Atlanta Jewelers</a></h3><span class="when">May – Dec 2025</span></div>
+        <p class="sub">Data Management Intern, Buford, GA</p>
+        <p>Built a Python pipeline that keeps inventory in sync across 300,000+ products on Shopify and Amazon. Cut manual reconciliation by 15+ hours a week and stock-outs by 30%.</p>
+      </div>
+    </div>
   </div>
 
-  <h2>Leadership and teams</h2>
-  <div class="entry">
-    <h3>IEEE Robotics SoutheastCon Team, UGA</h3>
-    <p class="meta"><span>Software Officer, Athens, GA</span><span class="when">Aug 2025 – May 2026</span></p>
-    <p>Built Python and C++ odometry and sensor fusion for an autonomous ground robot and drone on Raspberry Pi and Jetson Orin Nano, and programmed servo control and hardware interfacing. We placed 7th of 38 teams at SoutheastCon 2026.</p>
-  </div>
-  <div class="entry">
-    <h3><a href="https://devdogs.uga.edu">DevDogs@UGA</a></h3>
-    <p class="meta"><span>Focus Lead, Athens, GA</span><span class="when">Aug 2025 – May 2026</span></p>
-    <p>Led an agile team building a full-stack resource forum for UGA CS students (TypeScript, React, Next.js, Drizzle/MySQL). Designed the schemas, built authentication, the API and a vote-weighted recommendation engine, and ran code reviews.</p>
-  </div>
-
-  <h2>Projects</h2>
-  <div class="entry">
-    <h3><a href="https://github.com/RayanBatada/autonomous-equity-trading-system">Autonomous equity trading system</a></h3>
-    <p class="meta"><span>Python, XGBoost, DuckDB, Alpaca API</span><span class="when">Aug – Oct 2026</span></p>
-    <p>An automated trading system that grew a $100K paper account to $123K (+23%) with no manual trades. It ranks 270 stocks with an XGBoost model on 21 features over a 30-day horizon, trades through the Alpaca API, and is validated with walk-forward cross-validation and information-coefficient scoring.</p>
-  </div>
-  <div class="entry">
-    <h3><a href="https://github.com/RayanBatada/jobjet-job-pipeline">JobJet, a personalized job scraper</a></h3>
-    <p class="meta"><span>n8n, Apify, OpenAI API, Google Workspace</span><span class="when">Dec 2025 – Feb 2026</span></p>
-    <p>An n8n and Apify workflow that scrapes job postings, scores how well each role fits with the OpenAI API, writes a tailored resume from a Google Docs template, and logs match scores and missing skills to Google Sheets without duplicates.</p>
-  </div>
-  <div class="entry">
-    <h3>NFL outcome predictor</h3>
-    <p class="meta"><span>Python, scikit-learn, XGBoost</span><span class="when">Oct 2025 – Jan 2026</span></p>
-    <p>A prediction CLI trained on 1,500+ games with 54 engineered features. Benchmarked Random Forest, Gradient Boosting and XGBoost, and shipped a soft-voting ensemble that reached 65% accuracy.</p>
-  </div>
-  <div class="entry">
-    <h3>TacoTrack, UGAHacks 11</h3>
-    <p class="meta"><span>Next.js, Supabase, Google Gemini</span><span class="when">Feb 2026</span></p>
-    <p>An AI-powered restaurant inventory system, built over a hackathon weekend.</p>
-  </div>
-  <div class="entry">
-    <h3>CS 2340 Objects and Design, Georgia Tech</h3>
-    <p class="meta"><span>Django, team project</span><span class="when">Aug – Dec 2026</span></p>
-    <p>Built a movie store deployed to PythonAnywhere, and on a team job platform owned profiles, privacy, admin roles and a job map with distance filters.</p>
+  <div class="block">
+    <h2 class="label">Research</h2>
+    <div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://smallsat.uga.edu/">UGA Small Satellite Research Laboratory</a></h3><span class="when">Feb – Jul 2026</span></div>
+        <p class="sub">MOCI Flight Software Officer</p>
+        <p>C/C++ flight software in NASA’s F Prime framework for MOCI, an Earth-imaging CubeSat. Finished the data-processing pipeline to the Jetson TX2i payload, ran unit tests across 73 components, and fixed scheduler, radio and Yocto build bugs, including one blocking downlink.</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://smallsat.uga.edu/">UGA Small Satellite Research Laboratory</a></h3><span class="when">Feb – Jul 2026</span></div>
+        <p class="sub">HASP-2026 Camera Subsystem Developer</p>
+        <p>Multithreaded C++17 camera subsystem for a high-altitude balloon payload, with 23 passing unit tests.</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3>UGA Edge/Cloud Research Laboratory</h3><span class="when">Feb – Sep 2025</span></div>
+        <p class="sub">Undergraduate Research Intern</p>
+        <p>Benchmarked PyTorch and TensorFlow inference on an NVIDIA Jetson Orin Nano across CNNs, diffusion models and recommenders.</p>
+      </div>
+    </div>
   </div>
 
-  <h2>Honors</h2>
-  <ul class="honors">
-    <li><span>Zell Miller Scholar, Georgia’s top merit scholarship</span><span class="when">2025 – present</span></li>
-    <li><span>Dean’s List, Georgia Tech</span><span class="when">2026</span></li>
-    <li><span>7th of 38 teams, IEEE SoutheastCon Hardware Competition</span><span class="when">2026</span></li>
-    <li><span>UGA Presidential Scholar, for a 4.0 GPA</span><span class="when">2025</span></li>
-    <li><span>Yale Entrepreneurial Society AI/ML Fellowship</span><span class="when">2025</span></li>
-  </ul>
+  <div class="block">
+    <h2 class="label">Leadership</h2>
+    <div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://ieeesoutheastcon.org/">IEEE SoutheastCon Robotics Team</a></h3><span class="when">2025 – 2026</span></div>
+        <p class="sub">Software Officer, UGA</p>
+        <p>Odometry and sensor fusion in Python and C++ for an autonomous ground robot and drone on Raspberry Pi and Jetson Orin Nano. Placed 7th of 38 teams.</p>
+      </div>
+      <div class="entry">
+        <div class="line"><h3><a href="https://devdogs.uga.edu/">DevDogs@UGA</a></h3><span class="when">2025 – 2026</span></div>
+        <p class="sub">Focus Lead</p>
+        <p>Led an agile team building a full-stack forum for UGA CS students, and ran its code reviews.</p>
+      </div>
+    </div>
+  </div>
 
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages and web</dt><dd>Python, Java, C++, C, C#, TypeScript, JavaScript, SQL, Bash, React, Next.js, .NET, HTML/CSS</dd>
-    <dt>Backend and data</dt><dd>MySQL, T-SQL, DuckDB, Drizzle ORM, REST and GraphQL APIs, pandas, NumPy, <span class="nw">scikit-learn</span>, XGBoost, PyTorch</dd>
-    <dt>Systems</dt><dd>C++17 multithreading, embedded Linux, NASA F Prime</dd>
-    <dt>Tools</dt><dd>Git, CI/CD, Docker, AWS, Azure DevOps, Linux, Playwright, Claude Code, Copilot</dd>
-  </dl>
+  <div class="block">
+    <h2 class="label">Projects</h2>
+    <ul class="rows">
+      <li><a href="https://github.com/RayanBatada/autonomous-equity-trading-system">Autonomous equity trading system</a><span class="when">2026</span></li>
+      <li><a href="https://github.com/RayanBatada/jobjet-job-pipeline">JobJet</a><span class="when">2026</span></li>
+      <li><a href="https://github.com/RayanBatada/Football-Predictor">NFL outcome predictor</a><span class="when">2025</span></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h2 class="label">Honors</h2>
+    <ul class="rows">
+      <li><span>Zell Miller Scholar</span><span class="when">2025 – present</span></li>
+      <li><span>Dean’s List, Georgia Tech</span><span class="when">2026</span></li>
+      <li><span>7th of 38, IEEE SoutheastCon Hardware Competition</span><span class="when">2026</span></li>
+      <li><span>UGA Presidential Scholar</span><span class="when">2025</span></li>
+      <li><span>Yale Entrepreneurial Society AI/ML Fellowship</span><span class="when">2025</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="contact" aria-labelledby="contact-title">
+  <h1 class="sr-only" id="contact-title" tabindex="-1">Contact</h1>
+  <div class="block"><p class="label">Email</p><p><a href="mailto:rbatada3@gatech.edu">rbatada3@gatech.edu</a></p></div>
+  <div class="block"><p class="label">LinkedIn</p><p><a href="https://www.linkedin.com/in/rayanbatada/">linkedin.com/in/rayanbatada</a></p></div>
+  <div class="block"><p class="label">GitHub</p><p><a href="https://github.com/RayanBatada">github.com/RayanBatada</a></p></div>
 </section>
 
 <section class="view" id="home" aria-labelledby="home-title">
   <h1 class="sr-only" id="home-title" tabindex="-1">Rayan Batada</h1>
-  <p class="lead">I study computer science at Georgia Tech, in the Information Internetworks and AI concentration. I like building software that has to keep running on its own: flight software for a CubeSat, a trading system that trades without me, and a pipeline that keeps 300,000+ products in sync across Shopify and Amazon.</p>
-  <p>In summer 2027 I’m joining Capital One in New York as a Technology Intern. In summer 2026 I was an SDET intern at OneStream, where I built test infrastructure for 14 QA environments and got a return offer. Before that I wrote flight software at UGA’s Small Satellite Research Laboratory and benchmarked machine learning on edge hardware.</p>
-  <p>Outside of code I’ve spent years on civic and climate work. I co-founded one of the first high school chapters of 350.org and served on the U.S. Youth Advisory Council for the UN Ocean Decade. These days I also play table tennis with Georgia Tech’s club.</p>
-  <p class="actions"><a class="button" href="#resume">Resume</a></p>
-  <p class="contact"><a href="mailto:rbatada3@gatech.edu">rbatada3@gatech.edu</a> <a href="https://github.com/RayanBatada">GitHub</a> <a href="https://www.linkedin.com/in/rayanbatada/">LinkedIn</a></p>
+  <div class="block">
+    <p class="label">About</p>
+    <div class="intro">
+      <p>CS @ <a href="https://www.cc.gatech.edu/">Georgia Tech</a></p>
+      <p>Incoming TIP Intern @ <a href="https://www.capitalone.com/">Capital One</a></p>
+      <p>Building an autonomous trading system and a personal AI agent</p>
+      <p>Interested in ML, systems and agents</p>
+    </div>
+  </div>
+  <div class="block">
+    <h2 class="label">Coursework</h2>
+    <p>Introduction to Artificial Intelligence, Computer Organization and Programming, Objects and Design, Data Structures and Algorithms, Object-Oriented Programming, Discrete Mathematics, Linear Algebra</p>
+  </div>
+  <div class="block">
+    <h2 class="label">Tools</h2>
+    <p>Python, C++, C, Java, C#, TypeScript, SQL, React, Next.js, PyTorch, TensorFlow, scikit-learn, XGBoost, pandas, DuckDB, MySQL, Docker, AWS, Azure DevOps, Playwright, Git, Linux, NASA F Prime</p>
+  </div>
+  <div class="block">
+    <span class="label" aria-hidden="true"></span>
+    <p>See what I’ve built in <a href="#projects">Projects</a>, my experience in <a href="#resume">Resume</a>, or reach me through <a href="#contact">Contact</a>.</p>
+  </div>
 </section>
 </main>
 </body>

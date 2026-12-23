@@ -1,43 +1,50 @@
-// The theme switch, and keyboard focus when the view changes. The page works without it:
-// the resume view is plain CSS on #resume, and the theme follows the system.
+// The theme switch, the current page in the header, and keyboard focus on a page change.
+// Without scripts the pages still work (plain CSS on the address) and the theme follows
+// the system.
 (function () {
   var root = document.documentElement;
-  var dark = window.matchMedia("(prefers-color-scheme: dark)");
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
   var button = document.getElementById("theme");
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
 
-  function current() {
-    return root.dataset.theme || (dark.matches ? "dark" : "light");
-  }
   function label() {
-    var next = current() === "dark" ? "light" : "dark";
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
     button.setAttribute("aria-label", "Switch to " + next + " theme");
     button.title = "Switch to " + next + " theme";
   }
   button.addEventListener("click", function () {
-    var next = current() === "dark" ? "light" : "dark";
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.classList.add("switching");
     root.dataset.theme = next;
+    saved = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
     label();
+    setTimeout(function () { root.classList.remove("switching"); }, 400);
   });
-  dark.addEventListener("change", label);
+  // Until someone uses the switch, the site keeps following the system's setting.
+  system.addEventListener("change", function () {
+    if (saved !== "light" && saved !== "dark") {
+      root.dataset.theme = system.matches ? "dark" : "light";
+      label();
+    }
+  });
   label();
 
-  // A view change starts at the top, and focus moves to the new view's heading so a
-  // keyboard or screen reader user lands in it.
+  var pages = ["home", "projects", "resume", "contact"];
+  var links = document.querySelectorAll("nav a");
   var first = true;
-  function view() {
-    var onResume = location.hash === "#resume";
+  function show() {
+    var page = location.hash.slice(1);
+    if (pages.indexOf(page) < 0) page = "home";
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
     if (first) { first = false; return; }
-    var heading = document.getElementById(onResume ? "resume-title" : "home-title");
-    heading.focus({ preventScroll: true });
+    document.getElementById(page + "-title").focus({ preventScroll: true });
   }
-  window.addEventListener("hashchange", view);
-  view();
-
-  // Escape on the resume goes back to the home view (not history.back(): someone who
-  // opened #resume from a link would leave the site).
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && location.hash === "#resume") location.hash = "";
-  });
+  window.addEventListener("hashchange", show);
+  show();
 })();
