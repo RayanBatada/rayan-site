@@ -524,7 +524,7 @@ a.row:focus-visible .row-date { opacity: 1; }
 }
 .avatar { height: auto; object-fit: cover; }
 .bio { max-width: 34rem; margin-top: 1.4rem; }
-.bio p { font-size: 1.05rem; line-height: 1.65; }
+.bio p { font-size: 1.05rem; line-height: 1.65; text-wrap: pretty; }
 
 /* Education and experience: the logo hangs in the margin left of the column, like a
    LinkedIn entry; on narrower screens it sits inline. */
@@ -557,7 +557,9 @@ a.row:focus-visible .row-date { opacity: 1; }
   .filters, .filter-status { margin-left: -5.35rem; margin-right: -1rem; }
   /* The closing line starts on the same outer edge as the headings and the footer. */
   .segue { margin-left: -5.35rem; margin-right: -1rem; }
-  .hero { margin-left: -5.35rem; margin-right: calc(0.5rem - 3px); }
+  /* The hero runs edge to edge on the outer lines: the name on the left edge with the
+     headings and logos, the photo on the right edge with the buttons and footer icons. */
+  .hero { margin-left: -5.35rem; margin-right: -1rem; }
   .bio { max-width: 34rem; }
 }
 
