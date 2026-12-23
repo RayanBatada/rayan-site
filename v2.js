@@ -183,16 +183,24 @@
     o.addEventListener("mouseleave", wake);
     o.addEventListener("focusout", wake);
   });
-  // Project filter: one pill per tool, built from the projects themselves. One tool is
-  // picked at a time; with none picked ("all"), every project shows.
+  // Project filter: a search over every tool and project name, with suggestions as you
+  // type, and a short row of the main tools as one-click filters. Both drive one filter:
+  // a picked tool (exact match) or typed text (any tool, project name or summary).
+  var search = document.querySelector("#projects .tool-search");
   var box = document.querySelector("#projects .filters");
-  if (box) {
-    var projects = [].slice.call(document.querySelectorAll("#projects [data-tools]"));
-    var tools = {};
-    projects.forEach(function (p) { p.dataset.tools.split("|").forEach(function (x) { tools[x] = true; }); });
-    var names = Object.keys(tools).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); });
-    var chosen = {};
+  if (search && box) {
+    var input = document.getElementById("tool-q");
+    var list = document.getElementById("tool-list");
     var note = document.getElementById("filter-status");
+    var rows = [].slice.call(document.querySelectorAll("#projects [data-tools]"));
+    var users = {};
+    rows.forEach(function (r) {
+      var name = r.querySelector(".row-title").textContent;
+      r.dataset.tools.split("|").forEach(function (t) { (users[t] = users[t] || []).push(name); });
+    });
+    var tools = Object.keys(users);
+    var featured = (box.dataset.featured || "").split("|").filter(function (t) { return users[t]; });
+    var exact = null, shown = [], active = -1;
     function pill(label, value) {
       var b = document.createElement("button");
       b.type = "button";
@@ -201,39 +209,96 @@
       b.dataset.value = value;
       b.setAttribute("aria-pressed", "false");
       box.appendChild(b);
-      return b;
     }
-    var all = pill("All", "");
-    names.forEach(function (n) { pill(n, n); });
+    pill("All", "");
+    featured.forEach(function (t) { pill(t, t); });
+    function words(r) {
+      var line = r.querySelector(".row-line");
+      return (r.querySelector(".row-title").textContent + " " + (line ? line.textContent : "")).toLowerCase();
+    }
     function apply() {
-      var picked = Object.keys(chosen);
-      var shown = 0;
-      projects.forEach(function (p) {
-        var uses = p.dataset.tools.split("|");
-        var on = !picked.length || uses.some(function (u) { return chosen[u]; });
-        p.hidden = !on;
-        if (on) shown++;
+      var q = input.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var uses = r.dataset.tools.split("|");
+        var on = exact ? uses.indexOf(exact) >= 0
+          : !q || words(r).indexOf(q) >= 0 || uses.some(function (t) { return t.toLowerCase().indexOf(q) >= 0; });
+        r.hidden = !on;
+        if (on) n++;
       });
       [].forEach.call(box.children, function (b) {
-        b.setAttribute("aria-pressed", b.dataset.value ? (chosen[b.dataset.value] ? "true" : "false") : (picked.length ? "false" : "true"));
+        var on = b.dataset.value ? b.dataset.value === exact : !exact && !q;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      // A group (projects, experience) hides when none of its rows match.
-      [].forEach.call(document.querySelectorAll("#projects .group"), function (g) {
-        g.hidden = !g.querySelector("[data-tools]:not([hidden])");
-      });
-      note.textContent = picked.length ? "Showing " + shown + " of " + projects.length : "";
+      note.textContent = n === rows.length ? "" : n ? "Showing " + n + " of " + rows.length : "Nothing matches \u201c" + input.value.trim() + "\u201d";
     }
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+    function mark() {
+      [].forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", i === active ? "true" : "false"); });
+      if (active >= 0) input.setAttribute("aria-activedescendant", "tool-opt-" + active);
+      else input.removeAttribute("aria-activedescendant");
+    }
+    // Suggestions: tools whose name contains what you typed, names that start with it first,
+    // then the most used. Each shows its project, or how many projects use it.
+    function suggest() {
+      var q = input.value.trim().toLowerCase();
+      shown = q ? tools.filter(function (t) { return t.toLowerCase().indexOf(q) >= 0; }) : [];
+      shown.sort(function (a, b) {
+        var rank = function (t) { t = t.toLowerCase(); return t === q ? 0 : t.indexOf(q) === 0 ? 1 : 2; };
+        var pa = rank(a), pb = rank(b);
+        return pa - pb || users[b].length - users[a].length || a.toLowerCase().localeCompare(b.toLowerCase());
+      });
+      shown = shown.slice(0, 6);
+      list.textContent = "";
+      shown.forEach(function (t, i) {
+        var li = document.createElement("li");
+        li.id = "tool-opt-" + i;
+        li.setAttribute("role", "option");
+        var name = document.createElement("span");
+        name.textContent = t;
+        var where = document.createElement("span");
+        where.className = "n";
+        where.textContent = users[t].length === 1 ? users[t][0] : users[t].length + " projects";
+        li.appendChild(name);
+        li.appendChild(where);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(t); });
+        list.appendChild(li);
+      });
+      active = shown.length ? 0 : -1;
+      mark();
+      if (shown.length) { list.hidden = false; input.setAttribute("aria-expanded", "true"); } else close();
+    }
+    function pick(t) { exact = t; input.value = t; close(); apply(); }
+    function clear() { exact = null; input.value = ""; close(); apply(); }
+    input.addEventListener("input", function () { exact = null; suggest(); apply(); });
+    input.addEventListener("keydown", function (e) {
+      var open = !list.hidden;
+      if (!open && e.key === "ArrowDown" && input.value && !exact) { suggest(); e.preventDefault(); }
+      else if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        active = (active + (e.key === "ArrowDown" ? 1 : shown.length - 1)) % shown.length;
+        mark();
+        e.preventDefault();
+      } else if (open && active >= 0 && (e.key === "Enter" || (e.key === "Tab" && !e.shiftKey))) {
+        // Enter or Tab finishes the word with the highlighted tool.
+        pick(shown[active]);
+        e.preventDefault();
+      } else if (e.key === "Escape") {
+        if (open) close(); else clear();
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+    input.addEventListener("blur", close);
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".pill-tag");
       if (!b) return;
-      // One tool at a time: picking a tool shows only its projects; picking it again,
-      // or "all", shows everything.
       var v = b.dataset.value;
-      var wasOn = !!(v && chosen[v]);
-      chosen = {};
-      if (v && !wasOn) chosen[v] = true;
-      apply();
+      if (!v || v === exact) clear(); else pick(v);
     });
+    search.hidden = false;
     box.hidden = false;
     apply();
   }

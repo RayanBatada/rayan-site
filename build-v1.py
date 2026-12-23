@@ -76,7 +76,7 @@ def main() -> None:
 
     # Version 1's stylesheet goes after the shared one.
     shared = soup.find("link", rel="stylesheet")
-    shared.insert_after(soup.new_tag("link", rel="stylesheet", href="v1.css?v=2"))
+    shared.insert_after(soup.new_tag("link", rel="stylesheet", href="v1.css?v=3"))
 
     # The header with words replaces the icon rail.
     rail = soup.find("nav", class_="rail")

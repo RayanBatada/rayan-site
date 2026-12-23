@@ -707,3 +707,67 @@ a.row:focus-visible .row-date { opacity: 1; }
 
 /* Escape hides an award note until the pointer or focus leaves it. */
 .info.hush .tip { opacity: 0 !important; transform: translate(-50%, 0.25rem) !important; }
+
+/* Projects: a search on the title's line (where Resume has its download button), with
+   suggestions under it, then a short row of the main tools. */
+.projects-head { align-items: center; }
+.projects-head + .filters { margin-top: 1.5rem; }
+.tool-search { position: relative; flex: 0 1 20rem; }
+.tool-search[hidden] { display: none; }
+.tool-search .search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  width: 1.05rem;
+  height: 1.05rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.tool-search input {
+  width: 100%;
+  padding: 0.62rem 0.9rem 0.62rem 2.4rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+  color: var(--title);
+  font: 400 0.95rem/1.3 var(--sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tool-search input::placeholder { color: var(--muted); opacity: 1; }
+.tool-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border-radius: 0.85rem;
+  background: var(--tile);
+  box-shadow: var(--shadow);
+}
+.tool-list[hidden] { display: none; }
+.tool-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.6rem;
+  color: var(--title);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.tool-list li .n { overflow: hidden; color: var(--muted); font-size: 0.85rem; text-overflow: ellipsis; white-space: nowrap; }
+.tool-list li[aria-selected="true"] { background: var(--hover); }
+@media (hover: hover) { .tool-list li:hover { background: var(--hover); } }
+@media (max-width: 46rem) {
+  .tool-search { flex: 1 1 100%; }
+}

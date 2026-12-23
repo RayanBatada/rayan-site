@@ -142,3 +142,7 @@
   #resume { display: block !important; }
   a { text-decoration: none; }
 }
+
+/* Projects: the search sits in the content column here, so give it the same width it has
+   on the title line in version 2 and room above the tools. */
+.v1 .tool-search { max-width: 20rem; margin-bottom: 1.25rem; }
