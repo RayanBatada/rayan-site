@@ -65,7 +65,7 @@
       else a.removeAttribute("aria-current");
     });
     // Both versions have every page, detail pages included, so the switch keeps it exactly.
-    other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
+    if (other) other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
     if (first) {
       first = false;
       window.scrollTo(0, restoreY !== null ? restoreY : 0);
