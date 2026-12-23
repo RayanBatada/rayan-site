@@ -163,6 +163,23 @@ nav a[aria-current="page"] { color: var(--ink); }
 .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; }
 .rows li + li { margin-top: 0.5rem; }
 
+/* Home: the name and photo, a one-line headline, email, then a short bio. */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; max-width: 42rem; }
+.big { margin-bottom: 0.35rem; font: 450 clamp(2.1rem, 1.6rem + 1.4vw, 2.7rem)/1.1 var(--serif); letter-spacing: -0.01em; }
+.headline { font-size: 1.05rem; }
+.email { margin-top: 0.2rem; font-size: 0.95rem; }
+.email a { color: var(--quiet); }
+.avatar {
+  flex: none;
+  width: clamp(5rem, 4rem + 3vw, 6.25rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.bio { margin-top: 1.75rem; }
+
 @media (max-width: 46rem) {
   body { padding-top: 2rem; }
   .top { flex-wrap: wrap; margin-bottom: 3.5rem; }
@@ -171,6 +188,7 @@ nav a[aria-current="page"] { color: var(--ink); }
   .label { margin-bottom: 0.4rem; }
   .label:empty { display: none; }
   .line, .rows li { flex-wrap: wrap; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
