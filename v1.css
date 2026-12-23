@@ -1,0 +1,144 @@
+/* Version 1. The pages, rows, logos and detail pages are the same as version 2 and styled by
+   v2.css; this file loads after it and keeps what makes version 1 its own: words in a header
+   instead of the icon rail, a neutral grey palette, and each section as a row with its name
+   on the left and its content on the right. */
+:root {
+  --paper: #ffffff;
+  --title: #1d1d1f;
+  --ink: #3a3a3c;
+  --muted: #6e6e73;
+  --soft: #a1a1a6;
+  --hover: #f2f2f4;
+  --tile: #ffffff;
+  --line: #d2d2d7;
+  --accent: #1d1d1f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 3px 10px rgb(0 0 0 / 0.05);
+}
+:root[data-theme="dark"] {
+  --paper: #161617;
+  --title: #ececec;
+  --ink: #d2d2d6;
+  --muted: #9a9aa0;
+  --soft: #6e6e73;
+  --hover: #232325;
+  --tile: #232325;
+  --line: #3a3a3e;
+  --accent: #ececec;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 10px rgb(0 0 0 / 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #161617; --title: #ececec; --ink: #d2d2d6; --muted: #9a9aa0; --soft: #6e6e73;
+    --hover: #232325; --tile: #232325; --line: #3a3a3e; --accent: #ececec;
+  }
+}
+
+/* The page: wide, with room on both sides. */
+.v1 { max-width: 84rem; margin: 0 auto; padding: 3.25rem clamp(1.25rem, 7vw, 7rem) 0; }
+.v1 main { position: static; max-width: none; margin: 0; padding: 0; }
+
+/* Header: the name (also a way home), the four pages, the theme switch, the version switch. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 6rem;
+}
+.top .name {
+  color: var(--title);
+  font: 500 1.35rem/1.2 var(--serif);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+.top nav { display: flex; align-items: center; gap: 1.75rem; }
+.top nav a { color: var(--muted); font-size: 1rem; text-decoration: none; }
+.top nav a[aria-current="page"] { color: var(--title); }
+.top .theme, .top .switch {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--title);
+  cursor: pointer;
+}
+.top .switch { color: var(--muted); }
+.top .switch svg rect { fill: currentColor; }
+.top .switch svg .back { opacity: 0.45; }
+.top .theme svg { overflow: visible; }
+/* The moon is nudged so the crescent, not the full circle, sits centred on the words. */
+[data-theme="dark"] .top .theme .core { transform: translate(1.2px, -0.9px) scale(0.92); }
+[data-theme="dark"] .top .theme .cut { transform: translate(1.2px, -0.9px); }
+@media (hover: hover) { .top nav a:hover, .top .switch:hover { color: var(--title); } }
+
+/* Every section is a row: its name on the left, its content on the right, baselines level. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.2fr);
+  gap: 0 clamp(2rem, 5vw, 6rem);
+  align-items: baseline;
+  margin-bottom: 3.5rem;
+}
+.view > .pair:last-child { margin-bottom: 0; }
+.pair-label .section, .pair-label .title { margin: 0; }
+.pair-body > :first-child { margin-top: 0; }
+/* Rows and list items carry room inside their highlight; take it back at the edges so every
+   section sits the same distance from the next. */
+.pair-body > .rows:first-child { margin-top: -0.85rem; }
+.pair-body > .rows:last-child { margin-bottom: -0.85rem; }
+.pair-body > .plain:first-child { margin-top: -0.4rem; }
+.pair-body > .plain:last-child { margin-bottom: -0.4rem; }
+
+/* Detail pages: Back on the left, level with the middle of the logo. */
+.pair.head { align-items: start; }
+.pair.head > .pair-label { padding-top: 0.95rem; }
+.v1 .detail-links { margin-top: 0; }
+
+/* Home: the name and photo span the page; the closing line has a rule across both columns. */
+.v1 .hero { margin: 0 0 4.5rem; }
+.pair.closing { margin-top: 0; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.v1 .segue { margin: 0; padding: 0; border: 0; }
+
+/* Version 2 hangs the logos in the margin on wide screens; here they sit in the row. */
+.v1 .xp { display: flex; gap: 1rem; }
+.v1 .xp .logo { position: static; width: 3.25rem; height: 3.25rem; border-radius: 0.8rem; }
+.v1 .row.xp { min-height: 0; }
+/* The row's text, not the bottom of its logo, is what the section name lines up with. */
+.v1 .xp .xp-main { align-self: baseline; }
+/* On white, logos drawn on white still need an edge. */
+.v1 .logo.fill { box-shadow: 0 0 0 1px var(--line); }
+.v1 .row.xp::before { left: 0; right: 0; }
+.v1 .section, .v1 .title:not(.big):not(.detail-title) { margin-left: 0; }
+.v1 .detail .detail-head { margin-left: 0; gap: 1.1rem; }
+.v1 .back { margin: 0; }
+.v1 .filters, .v1 .filter-status { margin-left: 0; margin-right: 0; }
+
+/* Footer across the page; on Home the rule above the closing line stands in for its own. */
+.v1 .site-foot { max-width: none; margin: 4rem 0 0; padding: 1.5rem 0 5rem; }
+[data-page="home"] .v1 .site-foot { margin-top: 1rem; padding-top: 0; border-top: 0; }
+
+@media (max-width: 46rem) {
+  .v1 { padding-top: 2rem; }
+  .top { flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .top nav { flex-wrap: wrap; gap: 1.15rem; }
+  .pair { display: block; margin-bottom: 2.5rem; }
+  .pair-label { margin-bottom: 0.75rem; }
+  .pair-label:empty { display: none; }
+  .pair.head > .pair-label { padding-top: 0; margin-bottom: 1.25rem; }
+  .v1 .xp .logo { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
+}
+
+@media print {
+  .top nav, .site-foot { display: none; }
+  html { font-size: 11pt; background: #fff; color: #000; }
+  .v1 { padding: 0; max-width: none; }
+  .top { margin-bottom: 1.5rem; }
+  .view { display: none !important; }
+  #resume { display: block !important; }
+  a { text-decoration: none; }
+}

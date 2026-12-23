@@ -1,5 +1,6 @@
-// Version 2: theme switch, the current page in the rail, tabs, copy email, and the switch
-// to version 1 that keeps the page you are on.
+// Both versions: theme switch, the current page in the rail (version 2) or header (version 1),
+// copy buttons, award notes, the project filter, the switch to the other version that keeps
+// the page you are on, and a reload that keeps your place.
 (function () {
   var root = document.documentElement;
   var system = window.matchMedia("(prefers-color-scheme: dark)");
@@ -11,6 +12,7 @@
     var next = root.dataset.theme === "dark" ? "light" : "dark";
     theme.setAttribute("aria-label", "Switch to " + next + " theme");
     theme.dataset.label = next === "dark" ? "Dark mode" : "Light mode";
+    if (!theme.closest(".rail")) theme.title = "Switch to " + next + " theme";
   }
   theme.addEventListener("click", function () {
     var next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -32,8 +34,23 @@
   // Pages
   // Any section.view is a page: the four main ones and a detail page per project and
   // experience. A detail page lights up its parent in the rail (Projects or Resume).
-  var links = document.querySelectorAll(".rail a[href^='#']");
-  var other = document.querySelector(".rail .switch");
+  var links = document.querySelectorAll(".rail a[href^='#'], .top nav a[href^='#']");
+  var other = document.querySelector(".switch");
+  // The head script picks the page before anything is drawn (no glimpse of Home on a
+  // reload of another page); this keeps that choice in step as you move around.
+  var boot = document.getElementById("boot-page");
+  if (!boot) { boot = document.createElement("style"); boot.id = "boot-page"; document.head.appendChild(boot); }
+  // A reload keeps your place: the position is saved as the page goes away and put back
+  // when it comes back. Moving to another page still starts at its top.
+  function spot() { return "scroll:" + location.pathname + location.hash; }
+  var entry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  var restoreY = null;
+  if (entry && entry.type === "reload") {
+    try { var savedY = sessionStorage.getItem(spot()); if (savedY !== null) restoreY = +savedY; } catch (e) {}
+  }
+  function keep() { try { sessionStorage.setItem(spot(), String(Math.round(window.scrollY))); } catch (e) {} }
+  window.addEventListener("pagehide", keep);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") keep(); });
   var first = true;
   var visited = 0;
   function show() {
@@ -42,14 +59,19 @@
     if (!el || !el.classList.contains("view")) { page = "home"; el = document.getElementById("home"); }
     var parent = el.dataset.parent || page;
     root.dataset.page = page;
+    boot.textContent = page === "home" ? "" : ":root #" + page + ".view{display:block}:root #home{display:none}";
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + parent) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    // Version 1 has no detail pages, so the switch goes to the parent page there.
-    other.href = other.dataset.base + (parent === "home" ? "" : "#" + parent);
+    // Both versions have every page, detail pages included, so the switch keeps it exactly.
+    other.href = other.dataset.base + (page === "home" ? "" : "#" + page);
+    if (first) {
+      first = false;
+      window.scrollTo(0, restoreY !== null ? restoreY : 0);
+      return;
+    }
     window.scrollTo(0, 0);
-    if (first) { first = false; return; }
     document.getElementById(page + "-title").focus({ preventScroll: true });
   }
   // The site puts you at the top itself; the browser restoring an old scroll position
@@ -64,6 +86,17 @@
     });
   });
   show();
+  // Fonts or images finishing late can shift the page; put the reader back unless they
+  // have already moved.
+  if (restoreY !== null) {
+    var moved = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+      window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+    });
+    var again = function () { if (!moved) window.scrollTo(0, restoreY); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    window.addEventListener("load", again);
+  }
 
   // Tabs: click, or arrow keys once a tab has focus.
   var tabs = [].slice.call(document.querySelectorAll("[role='tab']"));
